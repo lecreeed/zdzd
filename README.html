@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 <title>FitAI — Entraînement Intelligent</title>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -64,13 +64,13 @@
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
   #root { display: flex; flex-direction: column; }
-
-  .app { display: flex; flex-direction: column; height: 100vh; max-width: 430px; margin: 0 auto; position: relative; background: var(--bg); }
+  .app { display: flex; flex-direction: column; height: 100vh; max-width: 430px; margin: 0 auto; position: relative; background: var(--bg); border-left: 0.5px solid var(--border); border-right: 0.5px solid var(--border); }
 
   /* NAV */
-  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: var(--card); border-top: 0.5px solid var(--border2); display: flex; z-index: 100; padding-bottom: env(safe-area-inset-bottom, 8px); }
+  .nav { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--card); border-top: 0.5px solid var(--border2); display: flex; z-index: 100; padding-bottom: env(safe-area-inset-bottom, 8px); }
   .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0 6px; cursor: pointer; border: none; background: none; color: var(--text3); font-size: 10px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
   .nav-btn.active { color: var(--accent2); }
   .nav-btn svg { width: 22px; height: 22px; stroke-width: 1.8; }
@@ -81,7 +81,7 @@
 
   /* HEADER */
   .header { padding: 20px 20px 0; display: flex; justify-content: space-between; align-items: flex-start; }
-  .header-title { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
   .header-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
   .theme-btn { width: 36px; height: 36px; border-radius: 50%; border: 0.5px solid var(--border2); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text2); }
 
@@ -102,7 +102,6 @@
   .btn-primary:active { transform: scale(0.97); }
   .btn-ghost { background: var(--card2); color: var(--text); border: 0.5px solid var(--border2); padding: 10px 18px; font-size: 14px; }
   .btn-ghost:active { transform: scale(0.97); }
-  .btn-icon { background: var(--card2); border: 0.5px solid var(--border); width: 36px; height: 36px; border-radius: 10px; color: var(--text2); }
 
   /* INPUTS */
   input[type="text"], input[type="number"], select {
@@ -111,11 +110,10 @@
     outline: none; transition: border-color 0.2s;
   }
   input:focus, select:focus { border-color: var(--accent); }
-  select option { background: var(--card); }
   label { font-size: 13px; color: var(--text2); display: block; margin-bottom: 6px; font-weight: 500; }
 
   /* ONBOARDING */
-  .onboard { min-height: 100vh; display: flex; flex-direction: column; padding: 0 24px 40px; }
+  .onboard { min-height: 100vh; display: flex; flex-direction: column; padding: 0 24px 40px; max-width: 430px; margin: 0 auto; background: var(--bg); }
   .onboard-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 0 24px; }
   .onboard-logo { width: 72px; height: 72px; background: var(--accent-bg); border-radius: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
   .onboard-title { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 10px; }
@@ -136,22 +134,22 @@
   .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 16px 0; }
   .stat-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; }
   .stat-label { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-  .stat-value { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+  .stat-value { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
   .stat-unit { font-size: 13px; color: var(--text2); font-weight: 400; margin-left: 2px; }
 
   /* EXERCISE CARDS */
   .exercise-list { padding: 0 16px; display: grid; gap: 10px; }
-  .ex-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px; }
+  .ex-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px; margin-top: 10px; }
   .ex-card:active { transform: scale(0.98); }
-  .ex-card.active-ex { border-color: var(--accent); background: var(--accent-bg); }
   .ex-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
   .ex-info { flex: 1; }
   .ex-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
   .ex-meta { font-size: 12px; color: var(--text2); }
-  .ex-chevron { color: var(--text3); }
+  .ex-chevron { color: var(--text3); display: flex; align-items: center; }
+  .ex-chevron svg { width: 18px; height: 18px; }
 
   /* CAMERA VIEW */
-  .camera-container { position: relative; background: #000; border-radius: var(--radius-lg); overflow: hidden; margin: 12px 16px 0; aspect-ratio: 3/4; max-height: 420px; }
+  .camera-container { position: relative; background: #000; border-radius: var(--radius-lg); overflow: hidden; margin: 12px 16px 0; aspect-ratio: 3/4; max-height: 400px; }
   .camera-container video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .camera-container canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
   .camera-overlay { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
@@ -161,77 +159,45 @@
   .pose-status { background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 14px; padding: 8px 12px; pointer-events: all; }
   .pose-status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
   .pose-status-text { font-size: 12px; color: #fff; font-weight: 500; display: flex; align-items: center; }
-  .cam-no-permission { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 12px; padding: 20px; text-align: center; color: var(--text2); }
-  .cam-no-permission svg { opacity: 0.3; }
   .feedback-bar { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); border-radius: 12px; padding: 10px 14px; }
-  .feedback-text { font-size: 13px; color: #fff; font-weight: 500; }
+  .feedback-text { font-size: 13px; color: #fff; font-weight: 500; text-align: center; }
   .feedback-ok { color: var(--green); }
   .feedback-warn { color: var(--amber); }
-
-  /* WORKOUT CONTROLS */
   .workout-controls { display: flex; gap: 10px; margin: 12px 16px 0; }
-  .timer-ring { position: relative; width: 60px; height: 60px; flex-shrink: 0; }
-  .timer-ring svg { transform: rotate(-90deg); }
-  .timer-ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
 
   /* CHART */
-  .chart-container { position: relative; height: 180px; margin-top: 12px; }
+  .chart-container { position: relative; height: 160px; margin-top: 12px; width: 100%; }
+  .weight-input-row { display: flex; gap: 10px; align-items: flex-end; }
+  .weight-input-row > div { flex: 1; }
 
   /* HISTORY */
-  .history-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+  .history-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--border); }
   .history-item:last-child { border-bottom: none; }
   .history-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--bg3); flex-shrink: 0; }
   .history-info { flex: 1; }
   .history-name { font-size: 14px; font-weight: 500; }
-  .history-meta { font-size: 12px; color: var(--text2); margin-top: 1px; }
+  .history-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
   .history-reps { font-size: 16px; font-weight: 700; color: var(--accent2); }
 
-  /* PROGRESS RING */
-  .progress-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .progress-ring-label { font-size: 11px; color: var(--text2); font-weight: 500; }
-
-  /* WEIGHT LOG */
-  .weight-input-row { display: flex; gap: 10px; align-items: flex-end; }
-  .weight-input-row input { flex: 1; }
-
-  /* SECTION TITLE */
-  .section-title { font-size: 13px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin: 20px 16px 8px; }
-
-  /* PLAN CARD */
-  .plan-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 0.5px solid var(--border); }
+  .section-title { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin: 22px 16px 6px; }
+  .plan-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
   .plan-row:last-child { border-bottom: none; }
   .plan-name { font-size: 14px; font-weight: 500; }
   .plan-detail { font-size: 13px; color: var(--text2); }
 
-  /* LOADER */
-  .loader { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ANIMATIONS */
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .fade-in { animation: fadeIn 0.25s ease both; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
-  .pulsing { animation: pulse 1.5s ease infinite; }
-
-  /* TOAST */
-  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--card); border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 10px 18px; font-size: 14px; font-weight: 500; z-index: 999; box-shadow: 0 4px 24px rgba(0,0,0,0.3); animation: fadeIn 0.2s ease; white-space: nowrap; }
-
-  /* SCROLLBAR */
-  ::-webkit-scrollbar { width: 0; height: 0; }
-
-  /* SEPARATOR */
-  .sep { height: 0.5px; background: var(--border); margin: 8px 0; }
-
-  /* EMPTY STATE */
-  .empty-state { text-align: center; padding: 40px 20px; color: var(--text3); }
-  .empty-state p { font-size: 14px; margin-top: 8px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--card); border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 10px 18px; font-size: 13px; font-weight: 600; z-index: 999; box-shadow: 0 4px 24px rgba(0,0,0,0.3); animation: fadeIn 0.2s ease; white-space: nowrap; color: var(--text); }
+  .empty-state { text-align: center; padding: 30px 10px; color: var(--text3); font-size: 14px; }
+  .empty-state span { font-size: 24px; display: block; margin-bottom: 6px; }
 </style>
 </head>
 <body>
 <div id="root"></div>
 
 <script type="text/babel">
-const { useState, useEffect, useRef, useCallback } = React;
+const { useState, useEffect, useRef } = React;
 
 // ─────────────────────────────────────
 // STORAGE
@@ -247,51 +213,41 @@ const Storage = {
 function generatePlan(profile) {
   const { age, weight, height, goal } = profile;
   const bmi = weight / ((height / 100) ** 2);
-
   let sets, repsMin, repsMax, restSec, notes;
 
   if (goal === 'muscle') {
     sets = age < 35 ? 4 : 3;
     repsMin = 8; repsMax = 12;
     restSec = 90;
-    notes = 'Charge lourde, 8-12 reps pour l\'hypertrophie maximale.';
+    notes = 'Focus hypertrophie : charge maximale contrôlée et contractions lentes.';
   } else if (goal === 'weight') {
     sets = 3;
     repsMin = 15; repsMax = 20;
     restSec = 45;
-    notes = 'Circuit à haute intensité, peu de repos pour brûler les calories.';
+    notes = 'Focus endurance : rythme dynamique et temps de récupération réduits.';
   } else {
     sets = 3;
     repsMin = 10; repsMax = 15;
     restSec = 60;
-    notes = 'Équilibre entre force et endurance pour une remise en forme globale.';
+    notes = 'Focus tonification : équilibre parfait entre renforcement et posture.';
   }
 
   if (age >= 50) { sets = Math.max(2, sets - 1); restSec += 30; }
-  if (bmi > 30 && goal === 'weight') { repsMax += 5; restSec -= 10; }
-
   return { sets, repsMin, repsMax, restSec, notes, bmi: bmi.toFixed(1) };
 }
 
-// ─────────────────────────────────────
-// EXERCISES
-// ─────────────────────────────────────
 const EXERCISES = [
-  { id: 'pushup', name: 'Pompes', emoji: '💪', desc: 'Pectoraux, épaules, triceps', color: '#7c6bff' },
-  { id: 'squat', name: 'Squats', emoji: '🦵', desc: 'Quadriceps, fessiers, mollets', color: '#2ddc82' },
-  { id: 'plank', name: 'Gainage', emoji: '🏋️', desc: 'Abdominaux, dos, stabilité', color: '#ffb830' },
+  { id: 'pushup', name: 'Pompes', emoji: '💪', desc: 'Poitrine, épaules et triceps', color: '#7c6bff' },
+  { id: 'squat', name: 'Squats', emoji: '🦵', desc: 'Quadriceps, fessiers et ischios', color: '#2ddc82' },
+  { id: 'plank', name: 'Gainage', emoji: '🏋️', desc: 'Sangle abdominale et lombaires', color: '#ffb830' },
 ];
 
-// ─────────────────────────────────────
-// ANGLE UTILITIES
-// ─────────────────────────────────────
 function angle(A, B, C) {
   const radians = Math.atan2(C.y - B.y, C.x - B.x) - Math.atan2(A.y - B.y, A.x - B.x);
   let deg = Math.abs(radians * 180 / Math.PI);
   if (deg > 180) deg = 360 - deg;
   return deg;
 }
-function midpoint(A, B) { return { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; }
 
 // ─────────────────────────────────────
 // REP COUNTER LOGIC
@@ -301,11 +257,13 @@ class RepCounter {
     this.exercise = exercise;
     this.count = 0;
     this.phase = 'up';
-    this.feedback = ''; this.formOk = true;
+    this.feedback = ''; 
+    this.formOk = true;
+    this._startTime = null;
   }
   update(lm) {
     if (!lm || lm.length < 33) return;
-    const p = (i) => ({ x: lm[i].x, y: lm[i].y, z: lm[i].z, vis: lm[i].visibility });
+    const p = (i) => ({ x: lm[i].x, y: lm[i].y, z: lm[i].z });
     try {
       if (this.exercise === 'pushup') this._pushup(p);
       else if (this.exercise === 'squat') this._squat(p);
@@ -318,18 +276,18 @@ class RepCounter {
     const elbowAvg = (lElbow + rElbow) / 2;
     const hipAngle = angle(p(11), p(23), p(25));
 
-    if (hipAngle < 155) { this.feedback = '⚠️ Gardez le dos droit'; this.formOk = false; }
+    if (hipAngle < 155) { this.feedback = '⚠️ Alignez le dos et les hanches !'; this.formOk = false; }
     else { this.formOk = true; }
 
     if (elbowAvg < 90 && this.phase === 'up') {
       this.phase = 'down';
-      this.feedback = '👇 Remontez !';
+      this.feedback = '👇 Super, remontez !';
     } else if (elbowAvg > 155 && this.phase === 'down') {
       this.phase = 'up';
       this.count++;
-      this.feedback = '✅ Belle répétition !';
+      this.feedback = '✅ Parfait !';
     } else if (this.phase === 'up' && this.formOk) {
-      this.feedback = '👇 Descendez lentement';
+      this.feedback = '👇 Descendez la poitrine';
     }
   }
   _squat(p) {
@@ -338,18 +296,18 @@ class RepCounter {
     const kneeAvg = (lKnee + rKnee) / 2;
     const torso = angle(p(11), p(23), p(25));
 
-    if (torso < 140) { this.feedback = '⚠️ Dos droit !'; this.formOk = false; }
+    if (torso < 135) { this.feedback = '⚠️ Redressez votre buste !'; this.formOk = false; }
     else { this.formOk = true; }
 
     if (kneeAvg < 100 && this.phase === 'up') {
       this.phase = 'down';
-      this.feedback = '⬆️ Remontez !';
+      this.feedback = '⬆️ Poussez sur vos jambes !';
     } else if (kneeAvg > 160 && this.phase === 'down') {
       this.phase = 'up';
       this.count++;
-      this.feedback = '✅ Super squat !';
+      this.feedback = '✅ Excellent squat !';
     } else if (this.phase === 'up' && this.formOk) {
-      this.feedback = '⬇️ Descendez les hanches';
+      this.feedback = '⬇️ Descendez sous les genoux';
     }
   }
   _plank(p) {
@@ -358,13 +316,13 @@ class RepCounter {
     if (!this._startTime) this._startTime = now;
     const elapsed = Math.floor((now - this._startTime) / 1000);
 
-    if (bodyLine < 150 || bodyLine > 200) {
-      this.feedback = '⚠️ Alignez hanche-épaules-pieds';
+    if (bodyLine < 155 || bodyLine > 195) {
+      this.feedback = '⚠️ Ne levez/baissez pas les fesses !';
       this.formOk = false;
     } else {
       this.formOk = true;
       this.count = elapsed;
-      this.feedback = `🔥 ${elapsed}s — Tenez bon !`;
+      this.feedback = `🔥 Gainage : ${elapsed}s — Tenez bon !`;
     }
   }
   reset() { this.count = 0; this.phase = 'up'; this.feedback = ''; this.formOk = true; this._startTime = null; }
@@ -374,23 +332,21 @@ class RepCounter {
 // ICONS
 // ─────────────────────────────────────
 const Icon = {
-  Home: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>,
-  Dumbbell: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 5h2m0 0v14m0-14H4m4 0h4m0 0V5m0 0h2m-2 14h-4m4 0h2m0-14v14m0-14h2"/></svg>,
-  Chart: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 4-4"/></svg>,
-  User: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>,
-  Camera: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="20" height="15" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg>,
-  Sun: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.5-7.5-1.4 1.4M6.9 17.1l-1.4 1.4m0-12.8L6.9 7.1M17.1 17.1l1.4 1.4"/></svg>,
-  Moon: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>,
-  Plus: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m-7-7h14"/></svg>,
-  Check: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 13l4 4L19 7"/></svg>,
-  Play: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>,
-  Stop: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>,
-  ArrowRight: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>,
-  Refresh: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-5.08L1 10"/></svg>,
+  Home: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" strokeWidth="2" strokeLinecap="round"/><path d="M9 21V12h6v9" strokeWidth="2" strokeLinejoin="round"/></svg>,
+  Dumbbell: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6.5 6.5 11 11M14 4l6 6M4 14l6 6M17 3l4 4-2.5 2.5-4-4zM3 17l4 4 2.5-2.5-4-4z"/></svg>,
+  Chart: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18" strokeLinecap="round"/><path d="M18.5 7.5L13 13l-3-3-4.5 4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+  User: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" strokeLinecap="round"/></svg>,
+  Sun: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.5-7.5-1.4 1.4M6.9 17.1l-1.4 1.4m0-12.8L6.9 7.1M17.1 17.1l1.4 1.4" strokeLinecap="round"/></svg>,
+  Moon: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>,
+  Plus: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 5v14m-7-7h14"/></svg>,
+  Check: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 13l4 4L19 7"/></svg>,
+  Play: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>,
+  Stop: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>,
+  ArrowRight: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
 };
 
 // ─────────────────────────────────────
-// ONBOARDING
+// ONBOARDING SCREEN
 // ─────────────────────────────────────
 function Onboarding({ onComplete }) {
   const [step, setStep] = useState(0);
@@ -398,13 +354,12 @@ function Onboarding({ onComplete }) {
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
 
   const goals = [
-    { id: 'muscle', emoji: '💪', label: 'Prise de muscle', desc: 'Développer la force et la masse' },
-    { id: 'weight', emoji: '🔥', label: 'Perte de poids', desc: 'Brûler des graisses, s\'affiner' },
-    { id: 'fitness', emoji: '⚡', label: 'Remise en forme', desc: 'Énergie et bien-être général' },
+    { id: 'muscle', emoji: '💪', label: 'Prise de muscle', desc: 'Développer la force et la masse musculaire' },
+    { id: 'weight', emoji: '🔥', label: 'Perte de poids', desc: 'Brûler efficacement les graisses en circuit' },
+    { id: 'fitness', emoji: '⚡', label: 'Remise en forme', desc: 'Améliorer le tonus et l\'énergie générale' },
   ];
 
   const steps = [
-    // Step 0: Welcome
     <div key="0" className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="onboard-hero">
         <div className="onboard-logo">
@@ -414,42 +369,36 @@ function Onboarding({ onComplete }) {
           </svg>
         </div>
         <h1 className="onboard-title">FitAI</h1>
-        <p className="onboard-sub">Votre coach personnel intelligent avec détection de mouvement en temps réel.</p>
+        <p className="onboard-sub">Votre coach intelligent avec analyse et comptage de mouvements en temps réel.</p>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div className="card-sm" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ fontSize: 22 }}>🤖</span>
-          <div><strong style={{ fontSize: 14 }}>IA de détection</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Comptage automatique des répétitions</span></div>
+          <span>🤖</span>
+          <div><strong style={{ fontSize: 14 }}>Vision par IA</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Comptage automatique via votre caméra</span></div>
         </div>
         <div className="card-sm" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ fontSize: 22 }}>📈</span>
-          <div><strong style={{ fontSize: 14 }}>Suivi personnalisé</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Plan adapté à votre profil</span></div>
-        </div>
-        <div className="card-sm" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ fontSize: 22 }}>🎯</span>
-          <div><strong style={{ fontSize: 14 }}>Objectifs ciblés</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Muscle, poids ou forme</span></div>
+          <span>📈</span>
+          <div><strong style={{ fontSize: 14 }}>Suivi Précis</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Graphiques et analyses de performance</span></div>
         </div>
       </div>
-      <button className="btn btn-primary" onClick={() => setStep(1)}>Commencer <Icon.ArrowRight/></button>
+      <button className="btn btn-primary" style={{ marginTop: 10 }} onClick={() => setStep(1)}>Commencer <Icon.ArrowRight/></button>
     </div>,
 
-    // Step 1: Name & Bio
     <div key="1" className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 700 }}>Votre profil</h2>
-      <p style={{ fontSize: 14, color: 'var(--text2)' }}>Ces informations permettent d'adapter votre programme.</p>
+      <p style={{ fontSize: 14, color: 'var(--text2)' }}>Ces données personnalisent le calibrage de l'IA.</p>
       <div><label>Prénom</label><input type="text" placeholder="Ex. Thomas" value={form.name} onChange={e => set('name', e.target.value)}/></div>
       <div className="form-grid">
-        <div><label>Âge (ans)</label><input type="number" placeholder="25" min="14" max="90" value={form.age} onChange={e => set('age', e.target.value)}/></div>
-        <div><label>Taille (cm)</label><input type="number" placeholder="175" min="140" max="220" value={form.height} onChange={e => set('height', e.target.value)}/></div>
+        <div><label>Âge (ans)</label><input type="number" placeholder="25" value={form.age} onChange={e => set('age', e.target.value)}/></div>
+        <div><label>Taille (cm)</label><input type="number" placeholder="175" value={form.height} onChange={e => set('height', e.target.value)}/></div>
       </div>
-      <div><label>Poids (kg)</label><input type="number" placeholder="75" min="30" max="250" value={form.weight} onChange={e => set('weight', e.target.value)}/></div>
-      <button className="btn btn-primary" onClick={() => { if (form.name && form.age && form.height && form.weight) setStep(2); }} style={{ marginTop: 4 }}>Continuer <Icon.ArrowRight/></button>
+      <div><label>Poids (kg)</label><input type="number" placeholder="75" value={form.weight} onChange={e => set('weight', e.target.value)}/></div>
+      <button className="btn btn-primary" onClick={() => { if (form.name && form.age && form.height && form.weight) setStep(2); }} style={{ marginTop: 10 }}>Continuer <Icon.ArrowRight/></button>
     </div>,
 
-    // Step 2: Goal
     <div key="2" className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 700 }}>Votre objectif</h2>
-      <p style={{ fontSize: 14, color: 'var(--text2)' }}>L'algorithme adaptera votre volume d'entraînement en conséquence.</p>
+      <p style={{ fontSize: 14, color: 'var(--text2)' }}>L'algorithme va moduler vos volumes de séries et répétitions.</p>
       <div className="goal-grid">
         {goals.map(g => (
           <div key={g.id} className={`goal-option ${form.goal === g.id ? 'selected' : ''}`} onClick={() => set('goal', g.id)}>
@@ -462,18 +411,182 @@ function Onboarding({ onComplete }) {
           </div>
         ))}
       </div>
-      <button className="btn btn-primary" onClick={() => { if (form.goal) onComplete(form); }} style={{ marginTop: 4 }}>Créer mon programme <Icon.ArrowRight/></button>
+      <button className="btn btn-primary" onClick={() => { if (form.goal) onComplete(form); }} style={{ marginTop: 10 }}>Créer mon programme <Icon.ArrowRight/></button>
     </div>
   ];
 
   return (
     <div className="onboard">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '16px 0 8px' }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '20px 0 10px' }}>
         <div className="step-indicator">
           {[0,1,2].map(i => <div key={i} className={`step-dot ${i === step ? 'active' : i < step ? 'done' : ''}`}/>)}
         </div>
       </div>
       {steps[step]}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────
+// HOME SCREEN
+// ─────────────────────────────────────
+function HomeScreen({ profile, plan, history, setScreen }) {
+  const totalReps = history.reduce((acc, curr) => acc + curr.reps, 0);
+
+  return (
+    <div className="screen fade-in">
+      <div className="header">
+        <div>
+          <div className="header-title">FitAI Coach</div>
+          <div className="header-sub">Ravi de vous voir, {profile.name} ✨</div>
+        </div>
+      </div>
+
+      <div className="card" style={{ background: 'linear-gradient(135deg, var(--accent), #5a48e8)', color: '#fff' }}>
+        <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 4 }}>Démarrer l'entraînement</h3>
+        <p style={{ fontSize: 12, opacity: 0.9, marginBottom: 16, lineHeight: 1.4 }}>L'IA analysera vos angles articulaires en direct pour vous corriger.</p>
+        <button className="btn" style={{ background: '#fff', color: 'var(--accent)', width: 'auto', padding: '10px 18px', fontSize: 13 }} onClick={() => setScreen('workout')}>
+          <Icon.Play/> Choisir un exercice
+        </button>
+      </div>
+
+      <div className="section-title">Activité globale</div>
+      <div className="stat-row">
+        <div className="stat-card"><div className="stat-label">Séances</div><div className="stat-value">{history.length}</div></div>
+        <div className="stat-card"><div className="stat-label">Répétitions</div><div className="stat-value">{totalReps}</div></div>
+      </div>
+
+      <div className="section-title">Conseil du jour</div>
+      <div className="card">
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+          <span style={{ fontSize: 22 }}>💡</span>
+          <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.4 }}>
+            {plan.notes} Conservez un temps de repos strict de {plan.restSec}s entre vos séries.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────
+// WORKOUT SCREEN
+// ─────────────────────────────────────
+function WorkoutScreen({ onSelectExercise }) {
+  return (
+    <div className="screen fade-in">
+      <div className="header">
+        <div>
+          <div className="header-title">Entraînement</div>
+          <div className="header-sub">Sélectionnez un exercice guidé par la vision IA</div>
+        </div>
+      </div>
+      <div className="exercise-list" style={{ marginTop: 14 }}>
+        {EXERCISES.map(ex => (
+          <div key={ex.id} className="ex-card" onClick={() => onSelectExercise(ex)}>
+            <div className="ex-icon">{ex.emoji}</div>
+            <div className="ex-info">
+              <div className="ex-name">{ex.name}</div>
+              <div className="ex-meta">{ex.desc}</div>
+            </div>
+            <div className="ex-chevron"><Icon.ArrowRight/></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────
+// ANALYTICS SCREEN
+// ─────────────────────────────────────
+function AnalyticsScreen({ history, weightLogs, onAddWeight }) {
+  const [weightInput, setWeightInput] = useState('');
+  const chartRef = useRef(null);
+  const chartInstance = useRef(null);
+
+  useEffect(() => {
+    if (!chartRef.current || typeof window.Chart === 'undefined') return;
+    const ctx = chartRef.current.getContext('2d');
+    const labels = weightLogs.map(log => new Date(log.date).toLocaleDateString('fr', { day: 'numeric', month: 'short' }));
+    const data = weightLogs.map(log => log.weight);
+
+    if (chartInstance.current) chartInstance.current.destroy();
+
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    chartInstance.current = new window.Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels.length ? labels : ['Départ'],
+        datasets: [{
+          data: data.length ? data : [0],
+          borderColor: '#7c6bff',
+          backgroundColor: 'rgba(124,107,255,0.08)',
+          borderWidth: 2,
+          tension: 0.25,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: isDark ? '#9090b0' : '#55556a', font: { size: 10 } } },
+          y: { grid: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }, ticks: { color: isDark ? '#9090b0' : '#55556a', font: { size: 10 } } }
+        }
+      }
+    });
+    return () => { if (chartInstance.current) chartInstance.current.destroy(); };
+  }, [weightLogs]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const val = parseFloat(weightInput);
+    if (val > 30 && val < 250) { onAddWeight(val); setWeightInput(''); }
+  };
+
+  return (
+    <div className="screen fade-in">
+      <div className="header">
+        <div>
+          <div className="header-title">Analyses</div>
+          <div className="header-sub">Évolution corporelle et historique</div>
+        </div>
+      </div>
+
+      <div className="card">
+        <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--text2)' }}>Suivi du poids actuel</div>
+        <div className="chart-container"><canvas ref={chartRef}></canvas></div>
+        <form onSubmit={handleSubmit} className="weight-input-row" style={{ marginTop: 12 }}>
+          <div>
+            <label>Nouveau poids (kg)</label>
+            <input type="number" step="0.1" placeholder="74.5" value={weightInput} onChange={e => setWeightInput(e.target.value)}/>
+          </div>
+          <button type="submit" className="btn btn-primary" style={{ width: 'auto', padding: '12px 14px' }}><Icon.Plus/></button>
+        </form>
+      </div>
+
+      <div className="section-title">Historique des séances</div>
+      <div className="card" style={{ paddingTop: 6, paddingBottom: 6 }}>
+        {history.length === 0 ? (
+          <div className="empty-state"><span>🏋️‍♂️</span><p>Aucune répétition enregistrée.</p></div>
+        ) : (
+          history.map((h, i) => {
+            const ex = EXERCISES.find(e => e.id === h.exerciseId) || { name: 'Exercice', emoji: '💪' };
+            return (
+              <div key={i} className="history-item">
+                <div className="history-icon">{ex.emoji}</div>
+                <div className="history-info">
+                  <div className="history-name">{ex.name}</div>
+                  <div className="history-meta">{new Date(h.date).toLocaleDateString('fr')} • {new Date(h.date).toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+                <div className="history-reps">+{h.reps}</div>
+              </div>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }
@@ -488,60 +601,41 @@ function ProfileScreen({ profile, plan, onReset }) {
     document.documentElement.setAttribute('data-theme', next);
     setTheme(next);
   };
-  const goalLabel = { muscle: 'Prise de muscle 💪', weight: 'Perte de poids 🔥', fitness: 'Remise en forme ⚡' };
+  const goals = { muscle: 'Prise de muscle 💪', weight: 'Perte de poids 🔥', fitness: 'Remise en forme ⚡' };
   const bmi = parseFloat(plan.bmi);
-  const bmiStatus = bmi < 18.5 ? ['Insuffisant', 'badge-amber'] : bmi < 25 ? ['Normal', 'badge-green'] : bmi < 30 ? ['Surpoids', 'badge-amber'] : ['Obèse', 'badge-red'];
+  const status = bmi < 18.5 ? ['Insuffisant', 'badge-amber'] : bmi < 25 ? ['Normal', 'badge-green'] : ['Surpoids', 'badge-amber'];
 
   return (
     <div className="screen fade-in">
       <div className="header">
         <div>
-          <div className="header-title">Bonjour, {profile.name} 👋</div>
-          <div className="header-sub">{goalLabel[profile.goal]}</div>
+          <div className="header-title">{profile.name}</div>
+          <div className="header-sub">{goals[profile.goal]}</div>
         </div>
-        <button className="theme-btn" onClick={toggleTheme}>{theme === 'dark' ? <Icon.Sun/> : <Icon.Moon/>}</button>
+        <button className="theme-btn" onClick={toggleTheme}>{theme === 'dark' ? <Icon.Sun/> : <Icon.Moon/></button>
       </div>
 
       <div className="stat-row">
         <div className="stat-card"><div className="stat-label">Âge</div><div className="stat-value">{profile.age}<span className="stat-unit">ans</span></div></div>
         <div className="stat-card"><div className="stat-label">Poids</div><div className="stat-value">{profile.weight}<span className="stat-unit">kg</span></div></div>
         <div className="stat-card"><div className="stat-label">Taille</div><div className="stat-value">{profile.height}<span className="stat-unit">cm</span></div></div>
-        <div className="stat-card"><div className="stat-label">IMC</div><div className="stat-value">{plan.bmi}<span className="stat-unit"> <span className={`badge ${bmiStatus[1]}`} style={{ fontSize: 9, padding: '2px 5px' }}>{bmiStatus[0]}</span></span></div></div>
+        <div className="stat-card"><div className="stat-label">IMC</div><div className="stat-value">{plan.bmi}<span className="stat-unit"><span className={`badge ${status[1]}`} style={{ fontSize: 9, padding: '2px 4px', marginLeft: 4 }}>{status[0]}</span></span></div></div>
       </div>
 
-      <div className="section-title">Plan d'entraînement</div>
+      <div className="section-title">Calibration IA de l'entraînement</div>
       <div className="card">
-        <div style={{ marginBottom: 12 }}>
-          <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.5 }}>{plan.notes}</div>
-        </div>
         {[
           ['Séries par exercice', `${plan.sets} séries`],
-          ['Répétitions', `${plan.repsMin} – ${plan.repsMax} reps`],
-          ['Temps de récupération', `${plan.restSec}s entre les séries`],
+          ['Répétitions cibles', `${plan.repsMin} à ${plan.repsMax} reps`],
+          ['Récupération programmée', `${plan.restSec} secondes`],
         ].map(([k, v]) => (
-          <div key={k} className="plan-row">
-            <span className="plan-name">{k}</span>
-            <span className="plan-detail">{v}</span>
-          </div>
+          <div key={k} className="plan-row"><span className="plan-name">{k}</span><span className="plan-detail">{v}</span></div>
         ))}
       </div>
 
-      <div className="section-title">Exercices disponibles</div>
-      <div className="exercise-list">
-        {EXERCISES.map(ex => (
-          <div key={ex.id} className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 0 }}>
-            <div style={{ fontSize: 24 }}>{ex.emoji}</div>
-            <div>
-              <div style={{ fontWeight: 600, fontSize: 14 }}>{ex.name}</div>
-              <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 2 }}>{ex.desc}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ padding: '24px 16px 0' }}>
-        <button className="btn btn-ghost" style={{ width: '100%', color: 'var(--red)' }} onClick={onReset}>
-          Réinitialiser le profil
+      <div style={{ padding: '20px 16px' }}>
+        <button className="btn btn-ghost" style={{ width: '100%', color: 'var(--red)', background: 'var(--red-bg)', border: 'none' }} onClick={onReset}>
+          Réinitialiser mon profil complet
         </button>
       </div>
     </div>
@@ -549,7 +643,7 @@ function ProfileScreen({ profile, plan, onReset }) {
 }
 
 // ─────────────────────────────────────
-// CAMERA / POSE DETECTION
+// CAMERA / POSE DETECTION SCREEN
 // ─────────────────────────────────────
 function CameraView({ exercise, plan, onSessionEnd }) {
   const videoRef = useRef(null);
@@ -557,474 +651,237 @@ function CameraView({ exercise, plan, onSessionEnd }) {
   const poseRef = useRef(null);
   const cameraRef = useRef(null);
   const counterRef = useRef(new RepCounter(exercise.id));
+  
   const [reps, setReps] = useState(0);
-  const [feedback, setFeedback] = useState('Positionnez-vous face à la caméra');
+  const [feedback, setFeedback] = useState('Positionnez votre corps entier face à la caméra');
   const [formOk, setFormOk] = useState(true);
   const [poseDetected, setPoseDetected] = useState(false);
-  const [camError, setCamError] = useState(false);
   const [restTimer, setRestTimer] = useState(0);
   const [setNum, setSetNum] = useState(1);
   const [restActive, setRestActive] = useState(false);
-  const [mpLoaded, setMpLoaded] = useState(false);
   const restRef = useRef(null);
 
-  // Init MediaPipe
   useEffect(() => {
-    let pose;
+    let active = true;
     const initPose = async () => {
-      if (typeof window.Pose === 'undefined') {
-        setCamError(true); return;
-      }
-      pose = new window.Pose({
+      if (typeof window.Pose === 'undefined') return;
+      
+      const pose = new window.Pose({
         locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`
       });
-      pose.setOptions({ modelComplexity: 1, smoothLandmarks: true, minDetectionConfidence: 0.6, minTrackingConfidence: 0.5 });
-      pose.onResults(handleResults);
+      pose.setOptions({ modelComplexity: 1, smoothLandmarks: true, minDetectionConfidence: 0.55, minTrackingConfidence: 0.55 });
+      pose.onResults((results) => {
+        if (!active || !canvasRef.current) return;
+        const canvasCtx = canvasRef.current.getContext('2d');
+        canvasCtx.save();
+        canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+
+        if (results.poseLandmarks) {
+          setPoseDetected(true);
+          counterRef.current.update(results.poseLandmarks);
+          setReps(counterRef.current.count);
+          setFeedback(counterRef.current.feedback);
+          setFormOk(counterRef.current.formOk);
+
+          if (window.drawConnectors && window.drawLandmarks) {
+            window.drawConnectors(canvasCtx, results.poseLandmarks, window.POSE_CONNECTIONS, { color: '#ffffff', lineWidth: 2 });
+            window.drawLandmarks(canvasCtx, results.poseLandmarks, { color: '#7c6bff', lineWidth: 1, radius: 4 });
+          }
+        } else {
+          setPoseDetected(false);
+        }
+        canvasCtx.restore();
+      });
+
       poseRef.current = pose;
       await pose.initialize();
-      setMpLoaded(true);
 
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } });
           if (videoRef.current) {
             videoRef.current.srcObject = stream;
             await videoRef.current.play();
-            if (window.Camera) {
-              cameraRef.current = new window.Camera(videoRef.current, {
-                onFrame: async () => { if (poseRef.current && videoRef.current) await poseRef.current.send({ image: videoRef.current }); },
-                width: 640, height: 480
-              });
-              cameraRef.current.start();
-            } else {
-              // Fallback: manual requestAnimationFrame
-              const tick = async () => {
-                if (videoRef.current && poseRef.current) {
-                  await poseRef.current.send({ image: videoRef.current });
-                }
-                rafRef.current = requestAnimationFrame(tick);
-              };
-              rafRef.current = requestAnimationFrame(tick);
-            }
+            cameraRef.current = new window.Camera(videoRef.current, {
+              onFrame: async () => { if (poseRef.current && videoRef.current) await poseRef.current.send({ image: videoRef.current }); },
+              width: 640, height: 480
+            });
+            cameraRef.current.start();
           }
-        } catch { setCamError(true); }
-      } else { setCamError(true); }
+        } catch (err) {
+          setFeedback("⚠️ Erreur d'accès à la webcam. Vérifiez vos permissions.");
+        }
+      }
     };
-    const rafRef = { current: null };
+
     initPose();
     return () => {
-      if (cameraRef.current) cameraRef.current.stop();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      active = false;
+      if (cameraRef.current) { try { cameraRef.current.stop(); } catch(e){} }
       if (videoRef.current && videoRef.current.srcObject) {
-        videoRef.current.srcObject.getTracks().forEach(t => t.stop());
+        videoRef.current.srcObject.getTracks().forEach(track => track.stop());
       }
-      if (restRef.current) clearInterval(restRef.current);
     };
   }, [exercise.id]);
 
-  const handleResults = useCallback((results) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-    ctx.save();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (results.image) {
-      ctx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
+  useEffect(() => {
+    if (restActive && restTimer > 0) {
+      restRef.current = setTimeout(() => setRestTimer(t => t - 1), 1000);
+    } else if (restActive && restTimer === 0) {
+      setRestActive(false);
+      setSetNum(s => s + 1);
+      counterRef.current.reset();
+      setReps(0);
     }
+    return () => clearTimeout(restRef.current);
+  }, [restActive, restTimer]);
 
-    const lm = results.poseLandmarks;
-    if (lm) {
-      setPoseDetected(true);
-      if (window.drawConnectors && window.drawLandmarks && window.POSE_CONNECTIONS) {
-        window.drawConnectors(ctx, lm, window.POSE_CONNECTIONS, { color: 'rgba(124,107,255,0.6)', lineWidth: 2 });
-        window.drawLandmarks(ctx, lm, { color: '#7c6bff', fillColor: 'rgba(255,255,255,0.8)', lineWidth: 1, radius: 4 });
-      }
-      counterRef.current.update(lm);
-      setReps(counterRef.current.count);
-      setFeedback(counterRef.current.feedback);
-      setFormOk(counterRef.current.formOk);
+  const handleNextSet = () => {
+    if (setNum >= plan.sets) {
+      onSessionEnd(counterRef.current.count, true);
     } else {
-      setPoseDetected(false);
-      setFeedback('Position hors cadre');
+      setRestTimer(plan.restSec);
+      setRestActive(true);
     }
-    ctx.restore();
-  }, []);
-
-  const startRest = () => {
-    setRestActive(true);
-    setRestTimer(plan.restSec);
-    restRef.current = setInterval(() => {
-      setRestTimer(prev => {
-        if (prev <= 1) { clearInterval(restRef.current); setRestActive(false); return 0; }
-        return prev - 1;
-      });
-    }, 1000);
-  };
-
-  const nextSet = () => {
-    counterRef.current.reset();
-    setReps(0); setFeedback('Prêt pour la prochaine série !');
-    if (setNum < plan.sets) { setSetNum(s => s + 1); startRest(); }
-    else { onSessionEnd({ exercise: exercise.id, sets: plan.sets, reps: counterRef.current.count || reps, date: new Date().toISOString() }); }
   };
 
   return (
-    <div className="fade-in">
-      <div className="camera-container">
-        <video ref={videoRef} playsInline muted style={{ display: camError ? 'none' : 'block' }}/>
-        <canvas ref={canvasRef} width={640} height={480} style={{ display: camError ? 'none' : 'block' }}/>
-        {camError && (
-          <div className="cam-no-permission">
-            <Icon.Camera/>
-            <p style={{ fontSize: 14, color: 'var(--text2)' }}>Caméra indisponible ou permission refusée.<br/>Vérifiez les permissions du navigateur.</p>
-            <p style={{ fontSize: 12, color: 'var(--text3)' }}>La détection de pose requiert HTTPS et l'accès caméra.</p>
-          </div>
-        )}
-        {!camError && (
-          <>
+    <div className="fade-in" style={{ paddingBottom: 30, display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div className="header" style={{ padding: '16px 16px 4px' }}>
+        <div>
+          <div className="header-title" style={{ fontSize: 20 }}>{exercise.name}</div>
+          <div className="header-sub">Série {setNum} sur {plan.sets}</div>
+        </div>
+        <button className="btn btn-ghost" onClick={() => onSessionEnd(reps, false)} style={{ color: 'var(--red)', padding: 8 }}><Icon.Stop/></button>
+      </div>
+
+      {restActive ? (
+        <div className="card" style={{ textAlign: 'center', padding: '50px 20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <h2 style={{ fontSize: 22, marginBottom: 8 }}>Récupération ⏳</h2>
+          <div style={{ fontSize: 56, fontWeight: 800, color: 'var(--accent)', margin: '14px 0' }}>{restTimer}s</div>
+          <p style={{ color: 'var(--text2)', fontSize: 14 }}>Préparez-vous pour la série {setNum + 1}</p>
+          <button className="btn btn-primary" style={{ marginTop: 24 }} onClick={() => { setRestActive(false); setSetNum(s => s + 1); counterRef.current.reset(); setReps(0); }}>Passer le repos</button>
+        </div>
+      ) : (
+        <>
+          <div className="camera-container">
+            <video ref={videoRef} playsInline muted style={{ transform: 'scaleX(-1)' }}/>
+            <canvas ref={canvasRef} width="640" height="480" style={{ transform: 'scaleX(-1)' }}/>
+            
             <div className="camera-overlay">
               <div className="rep-counter">
-                <div className="rep-num" style={{ color: exercise.id === 'plank' ? 'var(--amber)' : 'var(--accent2)' }}>{reps}</div>
-                <div className="rep-label">{exercise.id === 'plank' ? 'secondes' : 'répétitions'}</div>
+                <div className="rep-num">{reps}</div>
+                <div className="rep-label">{exercise.id === 'plank' ? 'sec' : 'reps'}</div>
               </div>
               <div className="pose-status">
                 <div className="pose-status-text">
-                  <span className="pose-status-dot" style={{ background: poseDetected ? 'var(--green)' : 'var(--red)', boxShadow: poseDetected ? '0 0 6px var(--green)' : 'none' }} className={poseDetected ? 'pulsing' : ''}/>
-                  {poseDetected ? 'Pose détectée' : 'Recherche...'}
+                  <span className="pose-status-dot" style={{ background: poseDetected ? 'var(--green)' : 'var(--red)' }}/>
+                  {poseDetected ? 'IA Connectée' : 'Ciblez votre corps'}
                 </div>
               </div>
             </div>
-            {feedback && (
-              <div className="feedback-bar">
-                <div className={`feedback-text ${formOk ? 'feedback-ok' : 'feedback-warn'}`}>{feedback}</div>
-              </div>
-            )}
-          </>
-        )}
-      </div>
 
-      <div className="workout-controls" style={{ alignItems: 'center' }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 13, color: 'var(--text2)', marginBottom: 4 }}>Série {setNum} / {plan.sets}</div>
-          <div style={{ fontSize: 12, color: 'var(--text3)' }}>Objectif: {plan.repsMin}–{plan.repsMax} {exercise.id === 'plank' ? 'secondes' : 'reps'}</div>
-        </div>
-        {restActive ? (
-          <div style={{ textAlign: 'center', background: 'var(--card)', border: '0.5px solid var(--border2)', borderRadius: 12, padding: '8px 18px' }}>
-            <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--amber)' }}>{restTimer}s</div>
-            <div style={{ fontSize: 10, color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Récupération</div>
+            <div className="feedback-bar">
+              <div className={`feedback-text ${formOk ? 'feedback-ok' : 'feedback-warn'}`}>{feedback}</div>
+            </div>
           </div>
-        ) : (
-          <button className="btn btn-ghost" onClick={nextSet} style={{ gap: 6 }}>
-            {setNum >= plan.sets ? '✅ Terminer' : <>Série suivante <Icon.ArrowRight/></>}
-          </button>
-        )}
-      </div>
 
-      {!mpLoaded && !camError && (
-        <div style={{ textAlign: 'center', padding: '12px', color: 'var(--text2)', fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-          <span className="loader"/> Chargement du modèle IA...
-        </div>
+          <div className="workout-controls" style={{ padding: '0 4px', marginTop: 14 }}>
+            <button className="btn btn-primary" onClick={handleNextSet} style={{ background: 'var(--green)' }}>
+              <Icon.Check/> Valider la série ({reps})
+            </button>
+          </div>
+        </>
       )}
     </div>
   );
 }
 
 // ─────────────────────────────────────
-// WORKOUT SCREEN
+// GLOBAL APP COMPONENT
 // ─────────────────────────────────────
-function WorkoutScreen({ plan, profile }) {
-  const [selected, setSelected] = useState(null);
-  const [inSession, setInSession] = useState(false);
+function App() {
+  const [profile, setProfile] = useState(() => Storage.get('profile', null));
+  const [plan, setPlan] = useState(null);
+  const [screen, setScreen] = useState('home'); 
+  const [activeExercise, setActiveExercise] = useState(null);
+  const [history, setHistory] = useState(() => Storage.get('history', []));
+  const [weightLogs, setWeightLogs] = useState(() => Storage.get('weight_logs', []));
   const [toast, setToast] = useState('');
 
-  const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(''), 2500); };
+  useEffect(() => { if (profile) setPlan(generatePlan(profile)); }, [profile]);
 
-  const handleSessionEnd = (data) => {
-    const history = Storage.get('history', []);
-    history.unshift(data);
-    Storage.set('history', history.slice(0, 100));
-    setInSession(false);
-    setSelected(null);
-    showToast('🎉 Séance enregistrée !');
+  const triggerToast = (m) => { setToast(m); setTimeout(() => setToast(''), 2500); };
+
+  const handleOnboarding = (data) => {
+    Storage.set('profile', data);
+    setProfile(data);
+    const initialLog = [{ date: Date.now(), weight: parseFloat(data.weight) }];
+    Storage.set('weight_logs', initialLog);
+    setWeightLogs(initialLog);
+    triggerToast('Votre plan IA est prêt ! 🚀');
   };
 
-  if (inSession && selected) {
+  const handleReset = () => {
+    if (confirm('Voulez-vous supprimer votre compte et votre historique ?')) {
+      localStorage.clear(); setProfile(null); setPlan(null); setHistory([]); setWeightLogs([]); setScreen('home');
+    }
+  };
+
+  const handleSessionEnd = (finalCount, shouldSave) => {
+    if (shouldSave && finalCount > 0) {
+      const newSession = { exerciseId: activeExercise.id, reps: finalCount, date: Date.now() };
+      const nextHistory = [newSession, ...history];
+      setHistory(nextHistory);
+      Storage.set('history', nextHistory);
+      triggerToast('Séance enregistrée avec succès ! 🎉');
+    }
+    setActiveExercise(null);
+  };
+
+  const handleAddWeight = (w) => {
+    const nextLogs = [...weightLogs, { date: Date.now(), weight: w }];
+    setWeightLogs(nextLogs);
+    Storage.set('weight_logs', nextLogs);
+    
+    const nextProfile = { ...profile, weight: w };
+    setProfile(nextProfile);
+    Storage.set('profile', nextProfile);
+    triggerToast('Poids mis à jour !');
+  };
+
+  if (!profile) return <Onboarding onComplete={handleOnboarding}/>;
+
+  if (activeExercise) {
     return (
-      <div className="screen fade-in">
-        <div className="header" style={{ alignItems: 'center' }}>
-          <div>
-            <div className="header-title">{selected.emoji} {selected.name}</div>
-            <div className="header-sub">Mode détection active</div>
-          </div>
-          <button className="btn btn-ghost btn-icon" onClick={() => { setInSession(false); }}>
-            <Icon.Stop/>
-          </button>
-        </div>
-        <CameraView exercise={selected} plan={plan} onSessionEnd={handleSessionEnd}/>
+      <div className="app">
+        <CameraView exercise={activeExercise} plan={plan} onSessionEnd={handleSessionEnd}/>
+        {toast && <div className="toast">{toast}</div>}
       </div>
     );
   }
 
   return (
-    <div className="screen fade-in">
-      {toast && <div className="toast">{toast}</div>}
-      <div className="header">
-        <div>
-          <div className="header-title">Entraînement</div>
-          <div className="header-sub">Sélectionnez un exercice</div>
-        </div>
-      </div>
-
-      <div className="card" style={{ margin: '12px 16px 0' }}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-          <span className="badge badge-accent">🧠 IA active</span>
-          <span className="badge badge-green">📷 Détection pose</span>
-        </div>
-        <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.5 }}>
-          Programme : {plan.sets} séries × {plan.repsMin}–{plan.repsMax} reps · Récup {plan.restSec}s
-        </div>
-      </div>
-
-      <div className="section-title">Choisir un exercice</div>
-      <div className="exercise-list">
-        {EXERCISES.map(ex => (
-          <div key={ex.id} className={`ex-card ${selected?.id === ex.id ? 'active-ex' : ''}`} onClick={() => setSelected(selected?.id === ex.id ? null : ex)}>
-            <div className="ex-icon" style={{ background: selected?.id === ex.id ? `${ex.color}20` : 'var(--bg3)' }}>{ex.emoji}</div>
-            <div className="ex-info">
-              <div className="ex-name">{ex.name}</div>
-              <div className="ex-meta">{ex.desc}</div>
-            </div>
-            <div className="ex-chevron">{selected?.id === ex.id ? <Icon.Check/> : <Icon.ArrowRight/>}</div>
-          </div>
-        ))}
-      </div>
-
-      {selected && (
-        <div style={{ padding: '16px 16px 0' }} className="fade-in">
-          <button className="btn btn-primary" onClick={() => setInSession(true)}>
-            <Icon.Play/> Démarrer la détection IA
-          </button>
-          <p style={{ fontSize: 12, color: 'var(--text3)', textAlign: 'center', marginTop: 10, lineHeight: 1.5 }}>
-            Assurez-vous d'être dans un espace bien éclairé, à 2–3m de la caméra.
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// STATS SCREEN
-// ─────────────────────────────────────
-function StatsScreen({ profile }) {
-  const [history, setHistory] = useState(Storage.get('history', []));
-  const [weights, setWeights] = useState(Storage.get('weights', []));
-  const [newWeight, setNewWeight] = useState('');
-  const chartRef = useRef(null);
-  const chartInstance = useRef(null);
-  const repChartRef = useRef(null);
-  const repChartInstance = useRef(null);
-
-  const addWeight = () => {
-    if (!newWeight) return;
-    const entry = { date: new Date().toISOString(), value: parseFloat(newWeight) };
-    const updated = [...weights, entry].slice(-60);
-    setWeights(updated);
-    Storage.set('weights', updated);
-    setNewWeight('');
-  };
-
-  // Weight chart
-  useEffect(() => {
-    if (!chartRef.current) return;
-    if (chartInstance.current) chartInstance.current.destroy();
-    const labels = weights.map(w => new Date(w.date).toLocaleDateString('fr-FR', { month: 'short', day: 'numeric' }));
-    const data = weights.map(w => w.value);
-    chartInstance.current = new Chart(chartRef.current, {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [{
-          data,
-          borderColor: '#7c6bff',
-          backgroundColor: 'rgba(124,107,255,0.08)',
-          tension: 0.4,
-          fill: true,
-          pointBackgroundColor: '#7c6bff',
-          pointRadius: 4,
-          pointHoverRadius: 6,
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#9090b0', font: { size: 11 }, maxTicksLimit: 6 } },
-          y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#9090b0', font: { size: 11 } } }
-        }
-      }
-    });
-    return () => { if (chartInstance.current) chartInstance.current.destroy(); };
-  }, [weights]);
-
-  // Reps per exercise chart
-  useEffect(() => {
-    if (!repChartRef.current) return;
-    if (repChartInstance.current) repChartInstance.current.destroy();
-    const exCount = {};
-    EXERCISES.forEach(e => exCount[e.id] = 0);
-    history.forEach(h => { if (exCount[h.exercise] !== undefined) exCount[h.exercise] += h.reps || 0; });
-    repChartInstance.current = new Chart(repChartRef.current, {
-      type: 'bar',
-      data: {
-        labels: EXERCISES.map(e => e.name),
-        datasets: [{
-          data: EXERCISES.map(e => exCount[e.id]),
-          backgroundColor: ['rgba(124,107,255,0.7)', 'rgba(45,220,130,0.7)', 'rgba(255,184,48,0.7)'],
-          borderRadius: 8,
-          borderSkipped: false,
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: '#9090b0', font: { size: 12 } } },
-          y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#9090b0', font: { size: 11 } } }
-        }
-      }
-    });
-    return () => { if (repChartInstance.current) repChartInstance.current.destroy(); };
-  }, [history]);
-
-  const totalSessions = history.length;
-  const totalReps = history.reduce((a, h) => a + (h.reps || 0), 0);
-  const streak = (() => {
-    if (!history.length) return 0;
-    const days = [...new Set(history.map(h => new Date(h.date).toDateString()))];
-    let s = 1;
-    for (let i = 1; i < days.length; i++) {
-      const d = new Date(days[i-1]) - new Date(days[i]);
-      if (d === 86400000) s++; else break;
-    }
-    return s;
-  })();
-
-  const emojiMap = { pushup: '💪', squat: '🦵', plank: '🏋️' };
-  const nameMap = { pushup: 'Pompes', squat: 'Squats', plank: 'Gainage' };
-
-  return (
-    <div className="screen fade-in">
-      <div className="header">
-        <div>
-          <div className="header-title">Statistiques</div>
-          <div className="header-sub">Votre progression</div>
-        </div>
-      </div>
-
-      <div className="stat-row">
-        <div className="stat-card"><div className="stat-label">Séances</div><div className="stat-value" style={{ color: 'var(--accent2)' }}>{totalSessions}</div></div>
-        <div className="stat-card"><div className="stat-label">Total reps</div><div className="stat-value" style={{ color: 'var(--green)' }}>{totalReps}</div></div>
-        <div className="stat-card"><div className="stat-label">Série</div><div className="stat-value" style={{ color: 'var(--amber)' }}>{streak}🔥</div></div>
-        <div className="stat-card"><div className="stat-label">Poids actuel</div><div className="stat-value">{weights.length ? weights[weights.length-1].value : '–'}<span className="stat-unit">kg</span></div></div>
-      </div>
-
-      <div className="section-title">Suivi du poids</div>
-      <div className="card">
-        <div className="weight-input-row">
-          <input type="number" placeholder="Poids en kg" value={newWeight} onChange={e => setNewWeight(e.target.value)} onKeyDown={e => e.key === 'Enter' && addWeight()} step="0.1" min="30" max="300"/>
-          <button className="btn btn-ghost" onClick={addWeight} style={{ whiteSpace: 'nowrap', padding: '12px 16px' }}><Icon.Plus/> Ajouter</button>
-        </div>
-        {weights.length >= 2 ? (
-          <div className="chart-container" style={{ marginTop: 16 }}>
-            <canvas ref={chartRef}/>
-          </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px 0', color: 'var(--text3)', fontSize: 13, marginTop: 12 }}>
-            Ajoutez au moins 2 mesures pour afficher le graphique
-          </div>
-        )}
-      </div>
-
-      <div className="section-title">Répétitions par exercice</div>
-      <div className="card">
-        <div className="chart-container">
-          <canvas ref={repChartRef}/>
-        </div>
-      </div>
-
-      <div className="section-title">Historique des séances</div>
-      <div className="card">
-        {history.length === 0 ? (
-          <div className="empty-state">
-            <div style={{ fontSize: 32 }}>🏃</div>
-            <p>Aucune séance enregistrée.<br/>Commencez un entraînement !</p>
-          </div>
-        ) : (
-          history.slice(0, 20).map((h, i) => (
-            <div key={i} className="history-item">
-              <div className="history-icon">{emojiMap[h.exercise] || '🏋️'}</div>
-              <div className="history-info">
-                <div className="history-name">{nameMap[h.exercise] || h.exercise}</div>
-                <div className="history-meta">{new Date(h.date).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · {h.sets} séries</div>
-              </div>
-              <div className="history-reps">{h.reps} {h.exercise === 'plank' ? 's' : 'reps'}</div>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// MAIN APP
-// ─────────────────────────────────────
-function App() {
-  const [profile, setProfile] = useState(() => Storage.get('profile', null));
-  const [plan, setPlan] = useState(() => profile ? generatePlan(profile) : null);
-  const [tab, setTab] = useState('workout');
-
-  const handleOnboarding = (form) => {
-    const p = { ...form, age: parseInt(form.age), weight: parseFloat(form.weight), height: parseFloat(form.height) };
-    const pl = generatePlan(p);
-    Storage.set('profile', p);
-    setProfile(p);
-    setPlan(pl);
-    setTab('workout');
-  };
-
-  const handleReset = () => {
-    if (confirm('Réinitialiser le profil ? Les données de séances seront conservées.')) {
-      Storage.set('profile', null);
-      setProfile(null); setPlan(null);
-    }
-  };
-
-  if (!profile) return <div className="app"><Onboarding onComplete={handleOnboarding}/></div>;
-
-  return (
     <div className="app">
-      {tab === 'profile' && <ProfileScreen profile={profile} plan={plan} onReset={handleReset}/>}
-      {tab === 'workout' && <WorkoutScreen plan={plan} profile={profile}/>}
-      {tab === 'stats' && <StatsScreen profile={profile}/>}
+      {screen === 'home' && <HomeScreen profile={profile} plan={plan} history={history} setScreen={setScreen}/>}
+      {screen === 'workout' && <WorkoutScreen onSelectExercise={setActiveExercise}/>}
+      {screen === 'analytics' && <AnalyticsScreen history={history} weightLogs={weightLogs} onAddWeight={handleAddWeight}/>}
+      {screen === 'profile' && <ProfileScreen profile={profile} plan={plan} onReset={handleReset}/>}
 
       <nav className="nav">
-        {[
-          ['profile', 'Profil', <Icon.User/>],
-          ['workout', 'Entraîner', <Icon.Dumbbell/>],
-          ['stats', 'Stats', <Icon.Chart/>],
-        ].map(([id, label, icon]) => (
-          <button key={id} className={`nav-btn ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>
-            {icon}{label}
-          </button>
-        ))}
+        <button className={`nav-btn ${screen === 'home' ? 'active' : ''}`} onClick={() => setScreen('home')}><Icon.Home/><span>Accueil</span></button>
+        <button className={`nav-btn ${screen === 'workout' ? 'active' : ''}`} onClick={() => setScreen('workout')}><Icon.Dumbbell/><span>Entraîner</span></button>
+        <button className={`nav-btn ${screen === 'analytics' ? 'active' : ''}`} onClick={() => setScreen('analytics')}><Icon.Chart/><span>Suivi</span></button>
+        <button className={`nav-btn ${screen === 'profile' ? 'active' : ''}`} onClick={() => setScreen('profile')}><Icon.User/><span>Profil</span></button>
       </nav>
+
+      {toast && <div className="toast">{toast}</div>}
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
 </script>
 </body>
 </html>
