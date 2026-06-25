@@ -1,887 +1,609 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-<title>FitAI — Entraînement Intelligent</title>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js" crossorigin="anonymous"></script>
-<style>
-  :root {
-    --bg: #0a0a0f;
-    --bg2: #12121a;
-    --bg3: #1a1a26;
-    --card: #1e1e2e;
-    --card2: #252538;
-    --border: rgba(255,255,255,0.08);
-    --border2: rgba(255,255,255,0.14);
-    --text: #f0f0ff;
-    --text2: #9090b0;
-    --text3: #5a5a7a;
-    --accent: #7c6bff;
-    --accent2: #a394ff;
-    --accent-bg: rgba(124,107,255,0.12);
-    --green: #2ddc82;
-    --green-bg: rgba(45,220,130,0.1);
-    --red: #ff5b6b;
-    --red-bg: rgba(255,91,107,0.1);
-    --amber: #ffb830;
-    --amber-bg: rgba(255,184,48,0.1);
-    --radius: 12px;
-    --radius-lg: 18px;
-    --radius-xl: 24px;
-  }
-  [data-theme="light"] {
-    --bg: #f4f4fa;
-    --bg2: #eaeaf5;
-    --bg3: #e0e0ee;
-    --card: #ffffff;
-    --card2: #f8f8fd;
-    --border: rgba(0,0,0,0.07);
-    --border2: rgba(0,0,0,0.12);
-    --text: #111120;
-    --text2: #55556a;
-    --text3: #9090aa;
-    --accent: #5a48e8;
-    --accent2: #7c6bff;
-    --accent-bg: rgba(90,72,232,0.08);
-    --green: #1aad64;
-    --green-bg: rgba(26,173,100,0.08);
-    --red: #e0324a;
-    --red-bg: rgba(224,50,74,0.08);
-    --amber: #c8880a;
-    --amber-bg: rgba(200,136,10,0.08);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body, #root { height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #root { display: flex; flex-direction: column; }
-  .app { display: flex; flex-direction: column; height: 100vh; max-width: 430px; margin: 0 auto; position: relative; background: var(--bg); border-left: 0.5px solid var(--border); border-right: 0.5px solid var(--border); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Foot Training</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050816;
+      --panel: rgba(10, 17, 38, 0.82);
+      --line: rgba(111, 231, 255, 0.18);
+      --green: #42ff87;
+      --cyan: #28d9ff;
+      --pink: #ff4fd8;
+      --gold: #ffd166;
+    }
 
-  /* NAV */
-  .nav { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--card); border-top: 0.5px solid var(--border2); display: flex; z-index: 100; padding-bottom: env(safe-area-inset-bottom, 8px); }
-  .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0 6px; cursor: pointer; border: none; background: none; color: var(--text3); font-size: 10px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
-  .nav-btn.active { color: var(--accent2); }
-  .nav-btn svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  /* SCROLL CONTENT */
-  .screen { flex: 1; overflow-y: auto; padding: 0 0 80px; }
-  .screen::-webkit-scrollbar { width: 0; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(40, 217, 255, 0.22), transparent 32rem),
+        radial-gradient(circle at 90% 18%, rgba(66, 255, 135, 0.18), transparent 28rem),
+        linear-gradient(145deg, #02030a 0%, #071125 54%, #02030a 100%);
+      color: white;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
 
-  /* HEADER */
-  .header { padding: 20px 20px 0; display: flex; justify-content: space-between; align-items: flex-start; }
-  .header-title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
-  .header-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
-  .theme-btn { width: 36px; height: 36px; border-radius: 50%; border: 0.5px solid var(--border2); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text2); }
+    .phone-shell {
+      min-height: 100vh;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      isolation: isolate;
+    }
 
-  /* CARDS */
-  .card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin: 12px 16px 0; }
-  .card-sm { background: var(--card2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+    .scanlines::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 7px
+      );
+      mix-blend-mode: overlay;
+      z-index: 20;
+    }
 
-  /* BADGE */
-  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
-  .badge-green { background: var(--green-bg); color: var(--green); }
-  .badge-accent { background: var(--accent-bg); color: var(--accent2); }
-  .badge-amber { background: var(--amber-bg); color: var(--amber); }
-  .badge-red { background: var(--red-bg); color: var(--red); }
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+    }
 
-  /* BUTTONS */
-  .btn { border: none; cursor: pointer; font-family: inherit; font-weight: 600; border-radius: var(--radius); transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .btn-primary { background: var(--accent); color: #fff; padding: 14px 24px; font-size: 15px; width: 100%; }
-  .btn-primary:active { transform: scale(0.97); }
-  .btn-ghost { background: var(--card2); color: var(--text); border: 0.5px solid var(--border2); padding: 10px 18px; font-size: 14px; }
-  .btn-ghost:active { transform: scale(0.97); }
+    .neon-border {
+      position: relative;
+    }
 
-  /* INPUTS */
-  input[type="text"], input[type="number"], select {
-    background: var(--card2); border: 0.5px solid var(--border2); border-radius: 10px;
-    color: var(--text); font-size: 15px; font-family: inherit; padding: 12px 14px; width: 100%;
-    outline: none; transition: border-color 0.2s;
-  }
-  input:focus, select:focus { border-color: var(--accent); }
-  label { font-size: 13px; color: var(--text2); display: block; margin-bottom: 6px; font-weight: 500; }
+    .neon-border::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(66, 255, 135, 0.9), rgba(40, 217, 255, 0.75), rgba(255, 79, 216, 0.58));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
 
-  /* ONBOARDING */
-  .onboard { min-height: 100vh; display: flex; flex-direction: column; padding: 0 24px 40px; max-width: 430px; margin: 0 auto; background: var(--bg); }
-  .onboard-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 0 24px; }
-  .onboard-logo { width: 72px; height: 72px; background: var(--accent-bg); border-radius: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
-  .onboard-title { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 10px; }
-  .onboard-sub { font-size: 15px; color: var(--text2); line-height: 1.5; }
-  .step-indicator { display: flex; gap: 6px; justify-content: center; margin-bottom: 28px; }
-  .step-dot { width: 6px; height: 6px; border-radius: 3px; background: var(--border2); transition: all 0.3s; }
-  .step-dot.active { width: 20px; background: var(--accent); }
-  .step-dot.done { background: var(--green); }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .goal-grid { display: grid; gap: 10px; }
-  .goal-option { background: var(--card2); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 12px; }
-  .goal-option.selected { border-color: var(--accent); background: var(--accent-bg); }
-  .goal-option-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-  .goal-option-text strong { display: block; font-size: 14px; font-weight: 600; }
-  .goal-option-text span { font-size: 12px; color: var(--text2); }
+    .cyber-button {
+      transform: translateY(0) scale(1);
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
 
-  /* STAT CARD */
-  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 16px 0; }
-  .stat-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; }
-  .stat-label { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-  .stat-value { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-  .stat-unit { font-size: 13px; color: var(--text2); font-weight: 400; margin-left: 2px; }
+    .cyber-button:active {
+      transform: translateY(2px) scale(0.98);
+      filter: saturate(1.4);
+    }
 
-  /* EXERCISE CARDS */
-  .exercise-list { padding: 0 16px; display: grid; gap: 10px; }
-  .ex-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 14px; margin-top: 10px; }
-  .ex-card:active { transform: scale(0.98); }
-  .ex-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-  .ex-info { flex: 1; }
-  .ex-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
-  .ex-meta { font-size: 12px; color: var(--text2); }
-  .ex-chevron { color: var(--text3); display: flex; align-items: center; }
-  .ex-chevron svg { width: 18px; height: 18px; }
+    .player-card {
+      clip-path: polygon(12% 0, 88% 0, 100% 18%, 94% 100%, 6% 100%, 0 18%);
+      background:
+        linear-gradient(135deg, rgba(255, 209, 102, 0.96), rgba(40, 217, 255, 0.72) 44%, rgba(17, 24, 39, 0.98) 78%),
+        linear-gradient(45deg, transparent 0 43%, rgba(255, 255, 255, 0.35) 44% 46%, transparent 47% 100%);
+      box-shadow: 0 26px 80px rgba(40, 217, 255, 0.24);
+    }
 
-  /* CAMERA VIEW */
-  .camera-container { position: relative; background: #000; border-radius: var(--radius-lg); overflow: hidden; margin: 12px 16px 0; aspect-ratio: 3/4; max-height: 400px; }
-  .camera-container video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .camera-container canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-  .camera-overlay { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
-  .rep-counter { background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 14px; padding: 8px 14px; text-align: center; pointer-events: all; }
-  .rep-num { font-size: 32px; font-weight: 800; color: #fff; line-height: 1; }
-  .rep-label { font-size: 10px; color: rgba(255,255,255,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-  .pose-status { background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 14px; padding: 8px 12px; pointer-events: all; }
-  .pose-status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-  .pose-status-text { font-size: 12px; color: #fff; font-weight: 500; display: flex; align-items: center; }
-  .feedback-bar { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); border-radius: 12px; padding: 10px 14px; }
-  .feedback-text { font-size: 13px; color: #fff; font-weight: 500; text-align: center; }
-  .feedback-ok { color: var(--green); }
-  .feedback-warn { color: var(--amber); }
-  .workout-controls { display: flex; gap: 10px; margin: 12px 16px 0; }
+    .avatar-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
 
-  /* CHART */
-  .chart-container { position: relative; height: 160px; margin-top: 12px; width: 100%; }
-  .weight-input-row { display: flex; gap: 10px; align-items: flex-end; }
-  .weight-input-row > div { flex: 1; }
+    .field {
+      background:
+        linear-gradient(90deg, rgba(66, 255, 135, 0.08) 50%, rgba(40, 217, 255, 0.07) 50%),
+        linear-gradient(#09251d, #06162c);
+      background-size: 54px 100%, 100% 100%;
+    }
 
-  /* HISTORY */
-  .history-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--border); }
-  .history-item:last-child { border-bottom: none; }
-  .history-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--bg3); flex-shrink: 0; }
-  .history-info { flex: 1; }
-  .history-name { font-size: 14px; font-weight: 500; }
-  .history-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
-  .history-reps { font-size: 16px; font-weight: 700; color: var(--accent2); }
+    .field-lines {
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 255, 255, 0.38) calc(50% - 1px), rgba(255, 255, 255, 0.38) calc(50% + 1px), transparent calc(50% + 1px)),
+        radial-gradient(circle at 50% 50%, transparent 0 28px, rgba(255, 255, 255, 0.36) 29px 30px, transparent 31px),
+        linear-gradient(rgba(255,255,255,.36), rgba(255,255,255,.36)) 0 14% / 100% 1px no-repeat,
+        linear-gradient(rgba(255,255,255,.36), rgba(255,255,255,.36)) 0 86% / 100% 1px no-repeat;
+    }
 
-  .section-title { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin: 22px 16px 6px; }
-  .plan-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
-  .plan-row:last-child { border-bottom: none; }
-  .plan-name { font-size: 14px; font-weight: 500; }
-  .plan-detail { font-size: 13px; color: var(--text2); }
+    .progress-ring {
+      background: conic-gradient(var(--green) var(--progress), rgba(255, 255, 255, 0.08) 0);
+    }
 
-  .fade-in { animation: fadeIn 0.25s ease both; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  
-  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--card); border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 10px 18px; font-size: 13px; font-weight: 600; z-index: 999; box-shadow: 0 4px 24px rgba(0,0,0,0.3); animation: fadeIn 0.2s ease; white-space: nowrap; color: var(--text); }
-  .empty-state { text-align: center; padding: 30px 10px; color: var(--text3); font-size: 14px; }
-  .empty-state span { font-size: 24px; display: block; margin-bottom: 6px; }
-</style>
+    .pulse-win {
+      animation: pulseWin 620ms ease-out;
+    }
+
+    .float-in {
+      animation: floatIn 420ms ease both;
+    }
+
+    .streak {
+      animation: streak 1.8s linear infinite;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 9px;
+      height: 16px;
+      border-radius: 2px;
+      z-index: 50;
+      animation: confettiFall 980ms cubic-bezier(.14,.72,.37,1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulseWin {
+      0% { box-shadow: 0 0 0 rgba(66,255,135,0); transform: scale(1); }
+      35% { box-shadow: 0 0 44px rgba(66,255,135,.45); transform: scale(1.015); }
+      100% { box-shadow: 0 0 0 rgba(66,255,135,0); transform: scale(1); }
+    }
+
+    @keyframes streak {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(120%); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--dx), 102vh, 0) rotate(760deg); opacity: 0; }
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body>
-<div id="root"></div>
-
-<script type="text/babel">
-const { useState, useEffect, useRef } = React;
-
-// ─────────────────────────────────────
-// STORAGE
-// ─────────────────────────────────────
-const Storage = {
-  get: (k, def) => { try { const v = localStorage.getItem('fitai_'+k); return v ? JSON.parse(v) : def; } catch { return def; } },
-  set: (k, v) => { try { localStorage.setItem('fitai_'+k, JSON.stringify(v)); } catch {} }
-};
-
-// ─────────────────────────────────────
-// ALGORITHM: Personalized Training Plan
-// ─────────────────────────────────────
-function generatePlan(profile) {
-  const { age, weight, height, goal } = profile;
-  const bmi = weight / ((height / 100) ** 2);
-  let sets, repsMin, repsMax, restSec, notes;
-
-  if (goal === 'muscle') {
-    sets = age < 35 ? 4 : 3;
-    repsMin = 8; repsMax = 12;
-    restSec = 90;
-    notes = 'Focus hypertrophie : charge maximale contrôlée et contractions lentes.';
-  } else if (goal === 'weight') {
-    sets = 3;
-    repsMin = 15; repsMax = 20;
-    restSec = 45;
-    notes = 'Focus endurance : rythme dynamique et temps de récupération réduits.';
-  } else {
-    sets = 3;
-    repsMin = 10; repsMax = 15;
-    restSec = 60;
-    notes = 'Focus tonification : équilibre parfait entre renforcement et posture.';
-  }
-
-  if (age >= 50) { sets = Math.max(2, sets - 1); restSec += 30; }
-  return { sets, repsMin, repsMax, restSec, notes, bmi: bmi.toFixed(1) };
-}
-
-const EXERCISES = [
-  { id: 'pushup', name: 'Pompes', emoji: '💪', desc: 'Poitrine, épaules et triceps', color: '#7c6bff' },
-  { id: 'squat', name: 'Squats', emoji: '🦵', desc: 'Quadriceps, fessiers et ischios', color: '#2ddc82' },
-  { id: 'plank', name: 'Gainage', emoji: '🏋️', desc: 'Sangle abdominale et lombaires', color: '#ffb830' },
-];
-
-function angle(A, B, C) {
-  const radians = Math.atan2(C.y - B.y, C.x - B.x) - Math.atan2(A.y - B.y, A.x - B.x);
-  let deg = Math.abs(radians * 180 / Math.PI);
-  if (deg > 180) deg = 360 - deg;
-  return deg;
-}
-
-// ─────────────────────────────────────
-// REP COUNTER LOGIC
-// ─────────────────────────────────────
-class RepCounter {
-  constructor(exercise) {
-    this.exercise = exercise;
-    this.count = 0;
-    this.phase = 'up';
-    this.feedback = ''; 
-    this.formOk = true;
-    this._startTime = null;
-  }
-  update(lm) {
-    if (!lm || lm.length < 33) return;
-    const p = (i) => ({ x: lm[i].x, y: lm[i].y, z: lm[i].z });
-    try {
-      if (this.exercise === 'pushup') this._pushup(p);
-      else if (this.exercise === 'squat') this._squat(p);
-      else if (this.exercise === 'plank') this._plank(p);
-    } catch(e) {}
-  }
-  _pushup(p) {
-    const lElbow = angle(p(11), p(13), p(15));
-    const rElbow = angle(p(12), p(14), p(16));
-    const elbowAvg = (lElbow + rElbow) / 2;
-    const hipAngle = angle(p(11), p(23), p(25));
-
-    if (hipAngle < 155) { this.feedback = '⚠️ Alignez le dos et les hanches !'; this.formOk = false; }
-    else { this.formOk = true; }
-
-    if (elbowAvg < 90 && this.phase === 'up') {
-      this.phase = 'down';
-      this.feedback = '👇 Super, remontez !';
-    } else if (elbowAvg > 155 && this.phase === 'down') {
-      this.phase = 'up';
-      this.count++;
-      this.feedback = '✅ Parfait !';
-    } else if (this.phase === 'up' && this.formOk) {
-      this.feedback = '👇 Descendez la poitrine';
-    }
-  }
-  _squat(p) {
-    const lKnee = angle(p(23), p(25), p(27));
-    const rKnee = angle(p(24), p(26), p(28));
-    const kneeAvg = (lKnee + rKnee) / 2;
-    const torso = angle(p(11), p(23), p(25));
-
-    if (torso < 135) { this.feedback = '⚠️ Redressez votre buste !'; this.formOk = false; }
-    else { this.formOk = true; }
-
-    if (kneeAvg < 100 && this.phase === 'up') {
-      this.phase = 'down';
-      this.feedback = '⬆️ Poussez sur vos jambes !';
-    } else if (kneeAvg > 160 && this.phase === 'down') {
-      this.phase = 'up';
-      this.count++;
-      this.feedback = '✅ Excellent squat !';
-    } else if (this.phase === 'up' && this.formOk) {
-      this.feedback = '⬇️ Descendez sous les genoux';
-    }
-  }
-  _plank(p) {
-    const bodyLine = angle(p(11), p(23), p(27));
-    const now = Date.now();
-    if (!this._startTime) this._startTime = now;
-    const elapsed = Math.floor((now - this._startTime) / 1000);
-
-    if (bodyLine < 155 || bodyLine > 195) {
-      this.feedback = '⚠️ Ne levez/baissez pas les fesses !';
-      this.formOk = false;
-    } else {
-      this.formOk = true;
-      this.count = elapsed;
-      this.feedback = `🔥 Gainage : ${elapsed}s — Tenez bon !`;
-    }
-  }
-  reset() { this.count = 0; this.phase = 'up'; this.feedback = ''; this.formOk = true; this._startTime = null; }
-}
-
-// ─────────────────────────────────────
-// ICONS
-// ─────────────────────────────────────
-const Icon = {
-  Home: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" strokeWidth="2" strokeLinecap="round"/><path d="M9 21V12h6v9" strokeWidth="2" strokeLinejoin="round"/></svg>,
-  Dumbbell: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6.5 6.5 11 11M14 4l6 6M4 14l6 6M17 3l4 4-2.5 2.5-4-4zM3 17l4 4 2.5-2.5-4-4z"/></svg>,
-  Chart: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18" strokeLinecap="round"/><path d="M18.5 7.5L13 13l-3-3-4.5 4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-  User: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" strokeLinecap="round"/></svg>,
-  Sun: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.5-7.5-1.4 1.4M6.9 17.1l-1.4 1.4m0-12.8L6.9 7.1M17.1 17.1l1.4 1.4" strokeLinecap="round"/></svg>,
-  Moon: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>,
-  Plus: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 5v14m-7-7h14"/></svg>,
-  Check: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 13l4 4L19 7"/></svg>,
-  Play: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>,
-  Stop: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>,
-  ArrowRight: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-};
-
-// ─────────────────────────────────────
-// ONBOARDING SCREEN
-// ─────────────────────────────────────
-function Onboarding({ onComplete }) {
-  const [step, setStep] = useState(0);
-  const [form, setForm] = useState({ name: '', age: '', weight: '', height: '', goal: '' });
-  const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
-
-  const goals = [
-    { id: 'muscle', emoji: '💪', label: 'Prise de muscle', desc: 'Développer la force et la masse musculaire' },
-    { id: 'weight', emoji: '🔥', label: 'Perte de poids', desc: 'Brûler efficacement les graisses en circuit' },
-    { id: 'fitness', emoji: '⚡', label: 'Remise en forme', desc: 'Améliorer le tonus et l\'énergie générale' },
-  ];
-
-  const steps = [
-    <div key="0" className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div className="onboard-hero">
-        <div className="onboard-logo">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-            <rect width="36" height="36" rx="11" fill="var(--accent)"/>
-            <path d="M8 18h4m0 0V10m0 8v8m4-12h4m0 0v4m0-4v-4m4 8h4m-4 0v4m0-4v-4" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"/>
-          </svg>
+<body class="scanlines">
+  <main class="phone-shell px-4 pb-28 pt-5">
+    <section id="profileScreen" class="min-h-screen flex flex-col justify-center gap-5">
+      <div class="text-center space-y-3">
+        <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-cyan-400/10 text-cyan-200 shadow-[0_0_34px_rgba(40,217,255,.35)]">
+          <i data-lucide="goal" class="h-9 w-9"></i>
         </div>
-        <h1 className="onboard-title">FitAI</h1>
-        <p className="onboard-sub">Votre coach intelligent avec analyse et comptage de mouvements en temps réel.</p>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div className="card-sm" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span>🤖</span>
-          <div><strong style={{ fontSize: 14 }}>Vision par IA</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Comptage automatique via votre caméra</span></div>
-        </div>
-        <div className="card-sm" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span>📈</span>
-          <div><strong style={{ fontSize: 14 }}>Suivi Précis</strong><br/><span style={{ fontSize: 12, color: 'var(--text2)' }}>Graphiques et analyses de performance</span></div>
-        </div>
-      </div>
-      <button className="btn btn-primary" style={{ marginTop: 10 }} onClick={() => setStep(1)}>Commencer <Icon.ArrowRight/></button>
-    </div>,
-
-    <div key="1" className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <h2 style={{ fontSize: 22, fontWeight: 700 }}>Votre profil</h2>
-      <p style={{ fontSize: 14, color: 'var(--text2)' }}>Ces données personnalisent le calibrage de l'IA.</p>
-      <div><label>Prénom</label><input type="text" placeholder="Ex. Thomas" value={form.name} onChange={e => set('name', e.target.value)}/></div>
-      <div className="form-grid">
-        <div><label>Âge (ans)</label><input type="number" placeholder="25" value={form.age} onChange={e => set('age', e.target.value)}/></div>
-        <div><label>Taille (cm)</label><input type="number" placeholder="175" value={form.height} onChange={e => set('height', e.target.value)}/></div>
-      </div>
-      <div><label>Poids (kg)</label><input type="number" placeholder="75" value={form.weight} onChange={e => set('weight', e.target.value)}/></div>
-      <button className="btn btn-primary" onClick={() => { if (form.name && form.age && form.height && form.weight) setStep(2); }} style={{ marginTop: 10 }}>Continuer <Icon.ArrowRight/></button>
-    </div>,
-
-    <div key="2" className="fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <h2 style={{ fontSize: 22, fontWeight: 700 }}>Votre objectif</h2>
-      <p style={{ fontSize: 14, color: 'var(--text2)' }}>L'algorithme va moduler vos volumes de séries et répétitions.</p>
-      <div className="goal-grid">
-        {goals.map(g => (
-          <div key={g.id} className={`goal-option ${form.goal === g.id ? 'selected' : ''}`} onClick={() => set('goal', g.id)}>
-            <div className="goal-option-icon">{g.emoji}</div>
-            <div className="goal-option-text">
-              <strong>{g.label}</strong>
-              <span>{g.desc}</span>
-            </div>
-            {form.goal === g.id && <Icon.Check/>}
-          </div>
-        ))}
-      </div>
-      <button className="btn btn-primary" onClick={() => { if (form.goal) onComplete(form); }} style={{ marginTop: 10 }}>Créer mon programme <Icon.ArrowRight/></button>
-    </div>
-  ];
-
-  return (
-    <div className="onboard">
-      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '20px 0 10px' }}>
-        <div className="step-indicator">
-          {[0,1,2].map(i => <div key={i} className={`step-dot ${i === step ? 'active' : i < step ? 'done' : ''}`}/>)}
-        </div>
-      </div>
-      {steps[step]}
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// HOME SCREEN
-// ─────────────────────────────────────
-function HomeScreen({ profile, plan, history, setScreen }) {
-  const totalReps = history.reduce((acc, curr) => acc + curr.reps, 0);
-
-  return (
-    <div className="screen fade-in">
-      <div className="header">
         <div>
-          <div className="header-title">FitAI Coach</div>
-          <div className="header-sub">Ravi de vous voir, {profile.name} ✨</div>
+          <p class="text-xs uppercase tracking-[0.32em] text-cyan-200/75">Cyber Academy</p>
+          <h1 class="mt-1 text-4xl font-black leading-tight text-white">Foot Training</h1>
         </div>
       </div>
 
-      <div className="card" style={{ background: 'linear-gradient(135deg, var(--accent), #5a48e8)', color: '#fff' }}>
-        <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 4 }}>Démarrer l'entraînement</h3>
-        <p style={{ fontSize: 12, opacity: 0.9, marginBottom: 16, lineHeight: 1.4 }}>L'IA analysera vos angles articulaires en direct pour vous corriger.</p>
-        <button className="btn" style={{ background: '#fff', color: 'var(--accent)', width: 'auto', padding: '10px 18px', fontSize: 13 }} onClick={() => setScreen('workout')}>
-          <Icon.Play/> Choisir un exercice
+      <form id="profileForm" class="glass neon-border rounded-[28px] p-5 space-y-4 float-in">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="col-span-2 space-y-2">
+            <span class="text-sm font-semibold text-slate-200">Catégorie</span>
+            <select id="category" class="w-full rounded-2xl border border-cyan-300/20 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300">
+              <option value="U9">U9</option>
+              <option value="U11">U11</option>
+              <option value="U13">U13</option>
+              <option value="U15">U15</option>
+              <option value="U17">U17</option>
+              <option value="Senior">Senior</option>
+            </select>
+          </label>
+
+          <label class="space-y-2">
+            <span class="text-sm font-semibold text-slate-200">Âge</span>
+            <input id="age" type="number" min="6" max="45" value="14" class="w-full rounded-2xl border border-cyan-300/20 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300" />
+          </label>
+
+          <label class="space-y-2">
+            <span class="text-sm font-semibold text-slate-200">Poids</span>
+            <input id="weight" type="number" min="20" max="120" value="50" class="w-full rounded-2xl border border-cyan-300/20 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300" />
+          </label>
+
+          <label class="col-span-2 space-y-2">
+            <span class="text-sm font-semibold text-slate-200">Taille en cm</span>
+            <input id="height" type="number" min="110" max="220" value="165" class="w-full rounded-2xl border border-cyan-300/20 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300" />
+          </label>
+        </div>
+
+        <button class="cyber-button flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-300 to-cyan-300 py-4 text-base font-black text-slate-950 shadow-[0_0_30px_rgba(66,255,135,.28)]">
+          <i data-lucide="sparkles" class="h-5 w-5"></i>
+          Générer ma carte
         </button>
-      </div>
+      </form>
+    </section>
 
-      <div className="section-title">Activité globale</div>
-      <div className="stat-row">
-        <div className="stat-card"><div className="stat-label">Séances</div><div className="stat-value">{history.length}</div></div>
-        <div className="stat-card"><div className="stat-label">Répétitions</div><div className="stat-value">{totalReps}</div></div>
-      </div>
-
-      <div className="section-title">Conseil du jour</div>
-      <div className="card">
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ fontSize: 22 }}>💡</span>
-          <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.4 }}>
-            {plan.notes} Conservez un temps de repos strict de {plan.restSec}s entre vos séries.
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// WORKOUT SCREEN
-// ─────────────────────────────────────
-function WorkoutScreen({ onSelectExercise }) {
-  return (
-    <div className="screen fade-in">
-      <div className="header">
-        <div>
-          <div className="header-title">Entraînement</div>
-          <div className="header-sub">Sélectionnez un exercice guidé par la vision IA</div>
-        </div>
-      </div>
-      <div className="exercise-list" style={{ marginTop: 14 }}>
-        {EXERCISES.map(ex => (
-          <div key={ex.id} className="ex-card" onClick={() => onSelectExercise(ex)}>
-            <div className="ex-icon">{ex.emoji}</div>
-            <div className="ex-info">
-              <div className="ex-name">{ex.name}</div>
-              <div className="ex-meta">{ex.desc}</div>
-            </div>
-            <div className="ex-chevron"><Icon.ArrowRight/></div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// ANALYTICS SCREEN
-// ─────────────────────────────────────
-function AnalyticsScreen({ history, weightLogs, onAddWeight }) {
-  const [weightInput, setWeightInput] = useState('');
-  const chartRef = useRef(null);
-  const chartInstance = useRef(null);
-
-  useEffect(() => {
-    if (!chartRef.current || typeof window.Chart === 'undefined') return;
-    const ctx = chartRef.current.getContext('2d');
-    const labels = weightLogs.map(log => new Date(log.date).toLocaleDateString('fr', { day: 'numeric', month: 'short' }));
-    const data = weightLogs.map(log => log.weight);
-
-    if (chartInstance.current) chartInstance.current.destroy();
-
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    chartInstance.current = new window.Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: labels.length ? labels : ['Départ'],
-        datasets: [{
-          data: data.length ? data : [0],
-          borderColor: '#7c6bff',
-          backgroundColor: 'rgba(124,107,255,0.08)',
-          borderWidth: 2,
-          tension: 0.25,
-          fill: true
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: isDark ? '#9090b0' : '#55556a', font: { size: 10 } } },
-          y: { grid: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }, ticks: { color: isDark ? '#9090b0' : '#55556a', font: { size: 10 } } }
-        }
-      }
-    });
-    return () => { if (chartInstance.current) chartInstance.current.destroy(); };
-  }, [weightLogs]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const val = parseFloat(weightInput);
-    if (val > 30 && val < 250) { onAddWeight(val); setWeightInput(''); }
-  };
-
-  return (
-    <div className="screen fade-in">
-      <div className="header">
-        <div>
-          <div className="header-title">Analyses</div>
-          <div className="header-sub">Évolution corporelle et historique</div>
-        </div>
-      </div>
-
-      <div className="card">
-        <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--text2)' }}>Suivi du poids actuel</div>
-        <div className="chart-container"><canvas ref={chartRef}></canvas></div>
-        <form onSubmit={handleSubmit} className="weight-input-row" style={{ marginTop: 12 }}>
+    <section id="appScreen" class="hidden space-y-4">
+      <header class="sticky top-0 z-30 -mx-4 border-b border-white/10 bg-[#050816]/84 px-4 pb-3 pt-4 backdrop-blur-xl">
+        <div class="flex items-center justify-between">
           <div>
-            <label>Nouveau poids (kg)</label>
-            <input type="number" step="0.1" placeholder="74.5" value={weightInput} onChange={e => setWeightInput(e.target.value)}/>
+            <p class="text-xs uppercase tracking-[0.28em] text-emerald-200/70">Session active</p>
+            <h2 class="text-2xl font-black">Cyber Foot</h2>
           </div>
-          <button type="submit" className="btn btn-primary" style={{ width: 'auto', padding: '12px 14px' }}><Icon.Plus/></button>
-        </form>
-      </div>
-
-      <div className="section-title">Historique des séances</div>
-      <div className="card" style={{ paddingTop: 6, paddingBottom: 6 }}>
-        {history.length === 0 ? (
-          <div className="empty-state"><span>🏋️‍♂️</span><p>Aucune répétition enregistrée.</p></div>
-        ) : (
-          history.map((h, i) => {
-            const ex = EXERCISES.find(e => e.id === h.exerciseId) || { name: 'Exercice', emoji: '💪' };
-            return (
-              <div key={i} className="history-item">
-                <div className="history-icon">{ex.emoji}</div>
-                <div className="history-info">
-                  <div className="history-name">{ex.name}</div>
-                  <div className="history-meta">{new Date(h.date).toLocaleDateString('fr')} • {new Date(h.date).toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' })}</div>
-                </div>
-                <div className="history-reps">+{h.reps}</div>
-              </div>
-            );
-          })
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// PROFILE SCREEN
-// ─────────────────────────────────────
-function ProfileScreen({ profile, plan, onReset }) {
-  const [theme, setTheme] = useState(document.documentElement.getAttribute('data-theme') || 'dark');
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    setTheme(next);
-  };
-  const goals = { muscle: 'Prise de muscle 💪', weight: 'Perte de poids 🔥', fitness: 'Remise en forme ⚡' };
-  const bmi = parseFloat(plan.bmi);
-  const status = bmi < 18.5 ? ['Insuffisant', 'badge-amber'] : bmi < 25 ? ['Normal', 'badge-green'] : ['Surpoids', 'badge-amber'];
-
-  return (
-    <div className="screen fade-in">
-      <div className="header">
-        <div>
-          <div className="header-title">{profile.name}</div>
-          <div className="header-sub">{goals[profile.goal]}</div>
+          <button id="resetBtn" class="cyber-button grid h-11 w-11 place-items-center rounded-2xl border border-cyan-300/20 bg-white/5 text-cyan-100" title="Recommencer">
+            <i data-lucide="rotate-ccw" class="h-5 w-5"></i>
+          </button>
         </div>
-        <button className="theme-btn" onClick={toggleTheme}>{theme === 'dark' ? <Icon.Sun/> : <Icon.Moon/></button>
-      </div>
+      </header>
 
-      <div className="stat-row">
-        <div className="stat-card"><div className="stat-label">Âge</div><div className="stat-value">{profile.age}<span className="stat-unit">ans</span></div></div>
-        <div className="stat-card"><div className="stat-label">Poids</div><div className="stat-value">{profile.weight}<span className="stat-unit">kg</span></div></div>
-        <div className="stat-card"><div className="stat-label">Taille</div><div className="stat-value">{profile.height}<span className="stat-unit">cm</span></div></div>
-        <div className="stat-card"><div className="stat-label">IMC</div><div className="stat-value">{plan.bmi}<span className="stat-unit"><span className={`badge ${status[1]}`} style={{ fontSize: 9, padding: '2px 4px', marginLeft: 4 }}>{status[0]}</span></span></div></div>
-      </div>
-
-      <div className="section-title">Calibration IA de l'entraînement</div>
-      <div className="card">
-        {[
-          ['Séries par exercice', `${plan.sets} séries`],
-          ['Répétitions cibles', `${plan.repsMin} à ${plan.repsMax} reps`],
-          ['Récupération programmée', `${plan.restSec} secondes`],
-        ].map(([k, v]) => (
-          <div key={k} className="plan-row"><span className="plan-name">{k}</span><span className="plan-detail">{v}</span></div>
-        ))}
-      </div>
-
-      <div style={{ padding: '20px 16px' }}>
-        <button className="btn btn-ghost" style={{ width: '100%', color: 'var(--red)', background: 'var(--red-bg)', border: 'none' }} onClick={onReset}>
-          Réinitialiser mon profil complet
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────
-// CAMERA / POSE DETECTION SCREEN
-// ─────────────────────────────────────
-function CameraView({ exercise, plan, onSessionEnd }) {
-  const videoRef = useRef(null);
-  const canvasRef = useRef(null);
-  const poseRef = useRef(null);
-  const cameraRef = useRef(null);
-  const counterRef = useRef(new RepCounter(exercise.id));
-  
-  const [reps, setReps] = useState(0);
-  const [feedback, setFeedback] = useState('Positionnez votre corps entier face à la caméra');
-  const [formOk, setFormOk] = useState(true);
-  const [poseDetected, setPoseDetected] = useState(false);
-  const [restTimer, setRestTimer] = useState(0);
-  const [setNum, setSetNum] = useState(1);
-  const [restActive, setRestActive] = useState(false);
-  const restRef = useRef(null);
-
-  useEffect(() => {
-    let active = true;
-    const initPose = async () => {
-      if (typeof window.Pose === 'undefined') return;
-      
-      const pose = new window.Pose({
-        locateFile: (f) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`
-      });
-      pose.setOptions({ modelComplexity: 1, smoothLandmarks: true, minDetectionConfidence: 0.55, minTrackingConfidence: 0.55 });
-      pose.onResults((results) => {
-        if (!active || !canvasRef.current) return;
-        const canvasCtx = canvasRef.current.getContext('2d');
-        canvasCtx.save();
-        canvasCtx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-
-        if (results.poseLandmarks) {
-          setPoseDetected(true);
-          counterRef.current.update(results.poseLandmarks);
-          setReps(counterRef.current.count);
-          setFeedback(counterRef.current.feedback);
-          setFormOk(counterRef.current.formOk);
-
-          if (window.drawConnectors && window.drawLandmarks) {
-            window.drawConnectors(canvasCtx, results.poseLandmarks, window.POSE_CONNECTIONS, { color: '#ffffff', lineWidth: 2 });
-            window.drawLandmarks(canvasCtx, results.poseLandmarks, { color: '#7c6bff', lineWidth: 1, radius: 4 });
-          }
-        } else {
-          setPoseDetected(false);
-        }
-        canvasCtx.restore();
-      });
-
-      poseRef.current = pose;
-      await pose.initialize();
-
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } });
-          if (videoRef.current) {
-            videoRef.current.srcObject = stream;
-            await videoRef.current.play();
-            cameraRef.current = new window.Camera(videoRef.current, {
-              onFrame: async () => { if (poseRef.current && videoRef.current) await poseRef.current.send({ image: videoRef.current }); },
-              width: 640, height: 480
-            });
-            cameraRef.current.start();
-          }
-        } catch (err) {
-          setFeedback("⚠️ Erreur d'accès à la webcam. Vérifiez vos permissions.");
-        }
-      }
-    };
-
-    initPose();
-    return () => {
-      active = false;
-      if (cameraRef.current) { try { cameraRef.current.stop(); } catch(e){} }
-      if (videoRef.current && videoRef.current.srcObject) {
-        videoRef.current.srcObject.getTracks().forEach(track => track.stop());
-      }
-    };
-  }, [exercise.id]);
-
-  useEffect(() => {
-    if (restActive && restTimer > 0) {
-      restRef.current = setTimeout(() => setRestTimer(t => t - 1), 1000);
-    } else if (restActive && restTimer === 0) {
-      setRestActive(false);
-      setSetNum(s => s + 1);
-      counterRef.current.reset();
-      setReps(0);
-    }
-    return () => clearTimeout(restRef.current);
-  }, [restActive, restTimer]);
-
-  const handleNextSet = () => {
-    if (setNum >= plan.sets) {
-      onSessionEnd(counterRef.current.count, true);
-    } else {
-      setRestTimer(plan.restSec);
-      setRestActive(true);
-    }
-  };
-
-  return (
-    <div className="fade-in" style={{ paddingBottom: 30, display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div className="header" style={{ padding: '16px 16px 4px' }}>
-        <div>
-          <div className="header-title" style={{ fontSize: 20 }}>{exercise.name}</div>
-          <div className="header-sub">Série {setNum} sur {plan.sets}</div>
-        </div>
-        <button className="btn btn-ghost" onClick={() => onSessionEnd(reps, false)} style={{ color: 'var(--red)', padding: 8 }}><Icon.Stop/></button>
-      </div>
-
-      {restActive ? (
-        <div className="card" style={{ textAlign: 'center', padding: '50px 20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <h2 style={{ fontSize: 22, marginBottom: 8 }}>Récupération ⏳</h2>
-          <div style={{ fontSize: 56, fontWeight: 800, color: 'var(--accent)', margin: '14px 0' }}>{restTimer}s</div>
-          <p style={{ color: 'var(--text2)', fontSize: 14 }}>Préparez-vous pour la série {setNum + 1}</p>
-          <button className="btn btn-primary" style={{ marginTop: 24 }} onClick={() => { setRestActive(false); setSetNum(s => s + 1); counterRef.current.reset(); setReps(0); }}>Passer le repos</button>
-        </div>
-      ) : (
-        <>
-          <div className="camera-container">
-            <video ref={videoRef} playsInline muted style={{ transform: 'scaleX(-1)' }}/>
-            <canvas ref={canvasRef} width="640" height="480" style={{ transform: 'scaleX(-1)' }}/>
-            
-            <div className="camera-overlay">
-              <div className="rep-counter">
-                <div className="rep-num">{reps}</div>
-                <div className="rep-label">{exercise.id === 'plank' ? 'sec' : 'reps'}</div>
-              </div>
-              <div className="pose-status">
-                <div className="pose-status-text">
-                  <span className="pose-status-dot" style={{ background: poseDetected ? 'var(--green)' : 'var(--red)' }}/>
-                  {poseDetected ? 'IA Connectée' : 'Ciblez votre corps'}
-                </div>
-              </div>
+      <section class="grid grid-cols-[130px_1fr] gap-3">
+        <div id="playerCard" class="player-card p-3 text-slate-950">
+          <div class="flex items-start justify-between">
+            <div>
+              <p id="overall" class="text-4xl font-black leading-none">74</p>
+              <p id="cardCategory" class="text-xs font-black tracking-widest">U15</p>
             </div>
+            <i data-lucide="shield" class="h-7 w-7"></i>
+          </div>
+          <div class="avatar-grid my-3 grid h-20 place-items-center rounded-xl bg-slate-950/20">
+            <i data-lucide="user-round" class="h-12 w-12 text-white drop-shadow"></i>
+          </div>
+          <p class="text-center text-sm font-black">CYBER PLAYER</p>
+          <div class="mt-2 grid grid-cols-3 gap-1 text-center text-[10px] font-black">
+            <span><b id="pace">75</b><br />VIT</span>
+            <span><b id="tech">72</b><br />TEC</span>
+            <span><b id="fit">70</b><br />PHY</span>
+          </div>
+        </div>
 
-            <div className="feedback-bar">
-              <div className={`feedback-text ${formOk ? 'feedback-ok' : 'feedback-warn'}`}>{feedback}</div>
+        <div class="glass rounded-[24px] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p id="levelName" class="text-sm font-bold text-cyan-200">Niveau 1 - Débutant</p>
+              <p class="text-3xl font-black"><span id="xp">0</span> XP</p>
+            </div>
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-300/10 text-emerald-200">
+              <i data-lucide="trophy" class="h-8 w-8"></i>
             </div>
           </div>
+          <div class="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
+            <div id="xpBar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-300 to-cyan-300 transition-all duration-500"></div>
+          </div>
+          <p id="nextLevel" class="mt-2 text-xs text-slate-300">Encore 100 XP pour le prochain niveau</p>
+        </div>
+      </section>
 
-          <div className="workout-controls" style={{ padding: '0 4px', marginTop: 14 }}>
-            <button className="btn btn-primary" onClick={handleNextSet} style={{ background: 'var(--green)' }}>
-              <Icon.Check/> Valider la série ({reps})
+      <section id="dailyChallenge" class="glass neon-border rounded-[26px] p-4 overflow-hidden relative">
+        <div class="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-cyan-300/10 to-transparent streak"></div>
+        <div class="relative flex items-start gap-3">
+          <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-pink-400/12 text-pink-200">
+            <i data-lucide="zap" class="h-7 w-7"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <h3 class="font-black">Défi du Jour</h3>
+              <span class="rounded-full bg-emerald-300 px-2 py-0.5 text-xs font-black text-slate-950">x2 XP</span>
+            </div>
+            <p id="challengeText" class="mt-1 text-sm text-slate-200"></p>
+          </div>
+          <button id="challengeBtn" class="cyber-button rounded-2xl bg-cyan-300 px-3 py-2 text-sm font-black text-slate-950">
+            Valider
+          </button>
+        </div>
+      </section>
+
+      <section class="glass rounded-[26px] p-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black">Timer d'effort</h3>
+          <div class="flex gap-2">
+            <button class="timerPreset rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold text-slate-200" data-seconds="30">30s</button>
+            <button class="timerPreset rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold text-slate-200" data-seconds="60">1m</button>
+            <button class="timerPreset rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold text-slate-200" data-seconds="120">2m</button>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center gap-4">
+          <div id="timerRing" class="progress-ring grid h-28 w-28 shrink-0 place-items-center rounded-full" style="--progress: 0deg">
+            <div class="grid h-24 w-24 place-items-center rounded-full bg-slate-950">
+              <span id="timerText" class="text-2xl font-black">00:30</span>
+            </div>
+          </div>
+          <div class="grid flex-1 grid-cols-2 gap-2">
+            <button id="timerStart" class="cyber-button rounded-2xl bg-emerald-300 py-3 font-black text-slate-950">
+              <i data-lucide="play" class="mx-auto h-5 w-5"></i>
             </button>
+            <button id="timerPause" class="cyber-button rounded-2xl bg-white/10 py-3 font-black text-white">
+              <i data-lucide="pause" class="mx-auto h-5 w-5"></i>
+            </button>
+            <button id="timerReset" class="cyber-button col-span-2 rounded-2xl border border-cyan-300/20 py-3 font-black text-cyan-100">Reset</button>
           </div>
-        </>
-      )}
-    </div>
-  );
-}
+        </div>
+      </section>
 
-// ─────────────────────────────────────
-// GLOBAL APP COMPONENT
-// ─────────────────────────────────────
-function App() {
-  const [profile, setProfile] = useState(() => Storage.get('profile', null));
-  const [plan, setPlan] = useState(null);
-  const [screen, setScreen] = useState('home'); 
-  const [activeExercise, setActiveExercise] = useState(null);
-  const [history, setHistory] = useState(() => Storage.get('history', []));
-  const [weightLogs, setWeightLogs] = useState(() => Storage.get('weight_logs', []));
-  const [toast, setToast] = useState('');
-
-  useEffect(() => { if (profile) setPlan(generatePlan(profile)); }, [profile]);
-
-  const triggerToast = (m) => { setToast(m); setTimeout(() => setToast(''), 2500); };
-
-  const handleOnboarding = (data) => {
-    Storage.set('profile', data);
-    setProfile(data);
-    const initialLog = [{ date: Date.now(), weight: parseFloat(data.weight) }];
-    Storage.set('weight_logs', initialLog);
-    setWeightLogs(initialLog);
-    triggerToast('Votre plan IA est prêt ! 🚀');
-  };
-
-  const handleReset = () => {
-    if (confirm('Voulez-vous supprimer votre compte et votre historique ?')) {
-      localStorage.clear(); setProfile(null); setPlan(null); setHistory([]); setWeightLogs([]); setScreen('home');
-    }
-  };
-
-  const handleSessionEnd = (finalCount, shouldSave) => {
-    if (shouldSave && finalCount > 0) {
-      const newSession = { exerciseId: activeExercise.id, reps: finalCount, date: Date.now() };
-      const nextHistory = [newSession, ...history];
-      setHistory(nextHistory);
-      Storage.set('history', nextHistory);
-      triggerToast('Séance enregistrée avec succès ! 🎉');
-    }
-    setActiveExercise(null);
-  };
-
-  const handleAddWeight = (w) => {
-    const nextLogs = [...weightLogs, { date: Date.now(), weight: w }];
-    setWeightLogs(nextLogs);
-    Storage.set('weight_logs', nextLogs);
-    
-    const nextProfile = { ...profile, weight: w };
-    setProfile(nextProfile);
-    Storage.set('profile', nextProfile);
-    triggerToast('Poids mis à jour !');
-  };
-
-  if (!profile) return <Onboarding onComplete={handleOnboarding}/>;
-
-  if (activeExercise) {
-    return (
-      <div className="app">
-        <CameraView exercise={activeExercise} plan={plan} onSessionEnd={handleSessionEnd}/>
-        {toast && <div className="toast">{toast}</div>}
-      </div>
-    );
-  }
-
-  return (
-    <div className="app">
-      {screen === 'home' && <HomeScreen profile={profile} plan={plan} history={history} setScreen={setScreen}/>}
-      {screen === 'workout' && <WorkoutScreen onSelectExercise={setActiveExercise}/>}
-      {screen === 'analytics' && <AnalyticsScreen history={history} weightLogs={weightLogs} onAddWeight={handleAddWeight}/>}
-      {screen === 'profile' && <ProfileScreen profile={profile} plan={plan} onReset={handleReset}/>}
-
-      <nav className="nav">
-        <button className={`nav-btn ${screen === 'home' ? 'active' : ''}`} onClick={() => setScreen('home')}><Icon.Home/><span>Accueil</span></button>
-        <button className={`nav-btn ${screen === 'workout' ? 'active' : ''}`} onClick={() => setScreen('workout')}><Icon.Dumbbell/><span>Entraîner</span></button>
-        <button className={`nav-btn ${screen === 'analytics' ? 'active' : ''}`} onClick={() => setScreen('analytics')}><Icon.Chart/><span>Suivi</span></button>
-        <button className={`nav-btn ${screen === 'profile' ? 'active' : ''}`} onClick={() => setScreen('profile')}><Icon.User/><span>Profil</span></button>
+      <nav class="grid grid-cols-2 gap-2 rounded-[24px] bg-white/6 p-1">
+        <button id="footballTab" class="tab cyber-button rounded-[20px] bg-cyan-300 py-3 font-black text-slate-950">Entraînement Foot</button>
+        <button id="fitnessTab" class="tab cyber-button rounded-[20px] py-3 font-black text-slate-300">Prépa Physique</button>
       </nav>
 
-      {toast && <div className="toast">{toast}</div>}
-    </div>
-  );
-}
+      <section class="field field-lines rounded-[28px] border border-white/10 p-3">
+        <div id="exerciseList" class="space-y-3"></div>
+      </section>
+    </section>
+  </main>
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
-</script>
+  <div id="toast" class="pointer-events-none fixed left-1/2 top-5 z-50 hidden w-[min(92vw,420px)] -translate-x-1/2 rounded-2xl border border-emerald-300/30 bg-slate-950/92 p-4 text-center shadow-[0_0_36px_rgba(66,255,135,.22)] backdrop-blur-xl">
+    <p id="toastText" class="font-black text-emerald-200"></p>
+  </div>
+
+  <script>
+    const levels = [
+      { min: 0, name: "Débutant" },
+      { min: 100, name: "Espoir" },
+      { min: 250, name: "Titulaire" },
+      { min: 450, name: "Pro" },
+      { min: 700, name: "Légende" }
+    ];
+
+    const challenges = [
+      "Faire 50 jongles sans faire tomber le ballon",
+      "Tenir 2 minutes en gainage",
+      "Réussir 30 passes contre un mur du pied faible",
+      "Faire 8 sprints de 15 mètres avec retour marché",
+      "Enchaîner 20 dribbles croisés autour de 4 plots"
+    ];
+
+    const footballExercises = [
+      { id: "dribble-neon", icon: "route", title: "Dribbles slalom", meta: "4 séries de 45s", xp: 35, tag: "Agilité" },
+      { id: "jongles", icon: "badge-plus", title: "Jongles progressifs", meta: "3 essais, meilleur score", xp: 30, tag: "Toucher" },
+      { id: "passes", icon: "send", title: "Passes murales", meta: "60 passes précises", xp: 32, tag: "Précision" },
+      { id: "tirs", icon: "target", title: "Tirs zones cibles", meta: "5 séries de 6 frappes", xp: 42, tag: "Finition" },
+      { id: "conduite", icon: "activity", title: "Conduite pied faible", meta: "8 allers-retours", xp: 38, tag: "Maîtrise" }
+    ];
+
+    const fitnessExercises = [
+      { id: "pushups", icon: "chevrons-up", title: "Pompes explosives", meta: "4 x 10 reps", xp: 28, tag: "Force" },
+      { id: "abs", icon: "flame", title: "Abdos tempo", meta: "3 x 40s", xp: 24, tag: "Core" },
+      { id: "squats", icon: "arrow-down-up", title: "Squats sautés", meta: "4 x 12 reps", xp: 30, tag: "Puissance" },
+      { id: "burpees", icon: "bolt", title: "Burpees chrono", meta: "5 x 30s", xp: 40, tag: "Cardio" },
+      { id: "plank", icon: "timer", title: "Gainage latéral", meta: "2 x 45s par côté", xp: 26, tag: "Stabilité" }
+    ];
+
+    const state = {
+      profile: null,
+      xp: 0,
+      done: new Set(),
+      activeTab: "football",
+      challengeDone: false,
+      timerTotal: 30,
+      timerLeft: 30,
+      timerInterval: null
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function clamp(num, min, max) {
+      return Math.max(min, Math.min(max, num));
+    }
+
+    function createProfile(category, age, weight, height) {
+      const bodyScore = clamp(Math.round((height / Math.max(weight, 1)) * 21), 50, 90);
+      const maturity = clamp(age * 2.4, 15, 86);
+      const pace = clamp(Math.round(58 + maturity * 0.22 + bodyScore * 0.18), 55, 93);
+      const tech = clamp(Math.round(52 + maturity * 0.2 + (category === "Senior" ? 12 : 7)), 54, 91);
+      const fit = clamp(Math.round(50 + bodyScore * 0.23 + maturity * 0.19), 54, 92);
+      const overall = Math.round((pace + tech + fit) / 3);
+      return { category, age, weight, height, pace, tech, fit, overall };
+    }
+
+    function levelInfo() {
+      const current = [...levels].reverse().find((level) => state.xp >= level.min) || levels[0];
+      const currentIndex = levels.findIndex((level) => level.name === current.name);
+      const next = levels[currentIndex + 1];
+      const progress = next ? ((state.xp - current.min) / (next.min - current.min)) * 100 : 100;
+      return { current, next, progress: clamp(progress, 0, 100), number: currentIndex + 1 };
+    }
+
+    function updateStats() {
+      const info = levelInfo();
+      $("#xp").textContent = state.xp;
+      $("#levelName").textContent = `Niveau ${info.number} - ${info.current.name}`;
+      $("#xpBar").style.width = `${info.progress}%`;
+      $("#nextLevel").textContent = info.next
+        ? `Encore ${info.next.min - state.xp} XP pour le prochain niveau`
+        : "Niveau maximum atteint";
+    }
+
+    function showToast(message) {
+      $("#toastText").textContent = message;
+      $("#toast").classList.remove("hidden");
+      $("#toast").classList.add("float-in");
+      setTimeout(() => $("#toast").classList.add("hidden"), 1800);
+    }
+
+    function burstConfetti() {
+      const colors = ["#42ff87", "#28d9ff", "#ff4fd8", "#ffd166", "#ffffff"];
+      for (let i = 0; i < 44; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--dx", `${(Math.random() - 0.5) * 220}px`);
+        piece.style.animationDelay = `${Math.random() * 160}ms`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1300);
+      }
+    }
+
+    function addXp(amount, source) {
+      const previousLevel = levelInfo().number;
+      state.xp += amount;
+      updateStats();
+      showToast(`+${amount} XP - ${source}`);
+      if (levelInfo().number > previousLevel) {
+        setTimeout(() => {
+          burstConfetti();
+          showToast(`Nouveau niveau : ${levelInfo().current.name}`);
+        }, 300);
+      }
+    }
+
+    function exerciseCard(exercise) {
+      const done = state.done.has(exercise.id);
+      return `
+        <article class="glass ${done ? "pulse-win" : ""} rounded-[24px] p-4">
+          <div class="flex items-center gap-3">
+            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${done ? "bg-emerald-300 text-slate-950" : "bg-cyan-300/10 text-cyan-200"}">
+              <i data-lucide="${done ? "check" : exercise.icon}" class="h-6 w-6"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <h4 class="truncate font-black">${exercise.title}</h4>
+                <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-black text-emerald-200">${exercise.tag}</span>
+              </div>
+              <p class="mt-0.5 text-sm text-slate-300">${exercise.meta}</p>
+            </div>
+            <button data-exercise="${exercise.id}" class="completeBtn cyber-button rounded-2xl ${done ? "bg-white/10 text-slate-400" : "bg-gradient-to-r from-emerald-300 to-cyan-300 text-slate-950"} px-3 py-2 text-sm font-black" ${done ? "disabled" : ""}>
+              ${done ? "OK" : `+${exercise.xp}`}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExercises() {
+      const list = state.activeTab === "football" ? footballExercises : fitnessExercises;
+      $("#exerciseList").innerHTML = list.map(exerciseCard).join("");
+      lucide.createIcons();
+      document.querySelectorAll(".completeBtn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const exercise = [...footballExercises, ...fitnessExercises].find((item) => item.id === button.dataset.exercise);
+          if (!exercise || state.done.has(exercise.id)) return;
+          state.done.add(exercise.id);
+          addXp(exercise.xp, exercise.title);
+          renderExercises();
+          const activeList = state.activeTab === "football" ? footballExercises : fitnessExercises;
+          if (activeList.every((item) => state.done.has(item.id))) {
+            setTimeout(() => {
+              burstConfetti();
+              showToast("Session complétée. Mentalité champion.");
+            }, 180);
+          }
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      $("#footballTab").className = `tab cyber-button rounded-[20px] py-3 font-black ${tab === "football" ? "bg-cyan-300 text-slate-950" : "text-slate-300"}`;
+      $("#fitnessTab").className = `tab cyber-button rounded-[20px] py-3 font-black ${tab === "fitness" ? "bg-cyan-300 text-slate-950" : "text-slate-300"}`;
+      renderExercises();
+    }
+
+    function renderProfileCard(profile) {
+      $("#overall").textContent = profile.overall;
+      $("#cardCategory").textContent = profile.category;
+      $("#pace").textContent = profile.pace;
+      $("#tech").textContent = profile.tech;
+      $("#fit").textContent = profile.fit;
+    }
+
+    function pickDailyChallenge() {
+      const index = new Date().getDate() % challenges.length;
+      $("#challengeText").textContent = challenges[index];
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60).toString().padStart(2, "0");
+      const s = (seconds % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimer() {
+      $("#timerText").textContent = formatTime(state.timerLeft);
+      const elapsed = state.timerTotal - state.timerLeft;
+      const progress = state.timerTotal ? (elapsed / state.timerTotal) * 360 : 0;
+      $("#timerRing").style.setProperty("--progress", `${progress}deg`);
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+
+    function startTimer() {
+      if (state.timerInterval) return;
+      state.timerInterval = setInterval(() => {
+        state.timerLeft -= 1;
+        updateTimer();
+        if (state.timerLeft <= 0) {
+          stopTimer();
+          state.timerLeft = 0;
+          updateTimer();
+          burstConfetti();
+          showToast("Timer terminé. Respire, puis repars.");
+        }
+      }, 1000);
+    }
+
+    $("#profileForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.profile = createProfile(
+        $("#category").value,
+        Number($("#age").value),
+        Number($("#weight").value),
+        Number($("#height").value)
+      );
+      renderProfileCard(state.profile);
+      $("#profileScreen").classList.add("hidden");
+      $("#appScreen").classList.remove("hidden");
+      $("#appScreen").classList.add("float-in");
+      updateStats();
+      pickDailyChallenge();
+      renderExercises();
+      burstConfetti();
+      showToast("Carte générée. À toi de jouer.");
+    });
+
+    $("#challengeBtn").addEventListener("click", () => {
+      if (state.challengeDone) return;
+      state.challengeDone = true;
+      $("#challengeBtn").textContent = "Validé";
+      $("#challengeBtn").classList.remove("bg-cyan-300", "text-slate-950");
+      $("#challengeBtn").classList.add("bg-white/10", "text-slate-300");
+      addXp(80, "Défi du Jour x2");
+      burstConfetti();
+    });
+
+    $("#footballTab").addEventListener("click", () => switchTab("football"));
+    $("#fitnessTab").addEventListener("click", () => switchTab("fitness"));
+    $("#resetBtn").addEventListener("click", () => location.reload());
+
+    document.querySelectorAll(".timerPreset").forEach((button) => {
+      button.addEventListener("click", () => {
+        stopTimer();
+        state.timerTotal = Number(button.dataset.seconds);
+        state.timerLeft = state.timerTotal;
+        updateTimer();
+      });
+    });
+
+    $("#timerStart").addEventListener("click", startTimer);
+    $("#timerPause").addEventListener("click", stopTimer);
+    $("#timerReset").addEventListener("click", () => {
+      stopTimer();
+      state.timerLeft = state.timerTotal;
+      updateTimer();
+    });
+
+    updateTimer();
+    lucide.createIcons();
+  </script>
 </body>
 </html>
